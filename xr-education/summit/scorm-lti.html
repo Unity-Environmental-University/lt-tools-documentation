@@ -272,7 +272,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../learning-design-extension/README.dist.html" class="md-nav__link">
+      <a href="../../learning-design-extension/index.html" class="md-nav__link">
         
   
   
@@ -300,7 +300,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../learning-design-extension/index.html" class="md-nav__link">
+      <a href="../../learning-design-extension/CONTRIBUTING.html" class="md-nav__link">
         
   
   
@@ -1108,6 +1108,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#composing-a-course" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Composing a course
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1813,6 +1824,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#composing-a-course" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Composing a course
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#settings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1932,7 +1954,7 @@ an instance that doesn't set it.</p>
   (<code>API_1484_11</code> for 2004, <code>API</code> for 1.2) and loads the course from
   <code>/learn/content/&lt;token&gt;/...</code> on the same origin, so Storyline finds the API
   the usual way.</li>
-<li><strong>Authorisation:</strong> no cookies are used inside Canvas's iframe. The launch
+<li><strong>Authorisation:</strong> Summit binds each login to the browser using Canvas platform storage or a ten-minute secure cookie. The launch
   mints a short-lived attempt token (2 hours by default, renewed while the
   course is open). Commits and traces carry it, and course files carry a
   separate content token in their path. The dashboard API key never reaches
@@ -1948,10 +1970,35 @@ an instance that doesn't set it.</p>
   The <code>auth</code> is the attempt token, and the actor is the learner's pseudonym,
   so a course can only write to its own attempt.</li>
 <li><strong>Grades:</strong> when an attempt is completed, passed or failed, Summit posts the
-  score (0 to 100) to the assignment's line item. A score is sent again only
-  when it changes. A failure is shown on the attempt page and retried on the
+  score (0 to 100) to the assignment's line item. For new SCORM assignments, the picker defaults to keeping the first grade
+  Canvas accepts for each attempt. Instructors can choose the highest grade,
+  latest grade, or practice with no grade passback. Each option keeps saving
+  bookmarks, answers and time during review. Existing assignments without a
+  policy continue sending the latest grade. For xAPI,
+  Summit sends score changes as they arrive. A failure is shown on the attempt page and retried on the
   next commit. Instructor test launches are never graded.</li>
+<li><strong>Submission comment:</strong> each score goes with a short comment that Canvas
+  shows on the submission and in SpeedGrader: the course title, the result
+  and percent, questions right in the last quiz take, time in the course, and
+  a link to the attempt page in Summit. Learners see the comment too, so it
+  holds only their own result; the link opens only for Summit accounts with
+  access to learning data. A new comment is added each time a changed score is
+  sent. Without <code>SUMMIT_PUBLIC_URL</code> the comment has no link.
+  If the course has typed questions (<code>fill-in</code> or <code>long-fill-in</code>, such as an
+  essay), the comment also lists each one's question number and text with
+  the learner's last answer. For SCORM courses these answers are read from
+  the commit that finishes the attempt and go only to Canvas: Summit still
+  stores them as <code>[free text not stored]</code> unless
+  <code>LEARNING_CAPTURE_FREE_TEXT=1</code>. A resend from the dashboard, and xAPI
+  courses, can only include typed answers Summit stored.</li>
 </ul>
+<p>In <strong>Learning → Courses</strong>, the <strong>Canvas courses</strong> column shows where Summit
+has recorded a launch request for each package with a Canvas course ID. An
+instructor preview can count; the record does not prove the player opened.
+Multiple assignments in the same course under the same Canvas registration
+appear once. The list does not query Canvas, so a newly published assignment
+may not appear until the first launch request, and removing one in Canvas does
+not automatically remove it from the list.</p>
 <h2 id="what-is-stored-and-where">What is stored, and where</h2>
 <p>Everything lives in the learning database, not Summit's analytics database.
 It is not in the <code>summit-backup</code> dumps or in Summit's data export.</p>
@@ -2055,6 +2102,99 @@ page, only their length.</p>
   try and take, the click map, the full timeline, and the raw SCORM calls or xAPI
   statements.</li>
 </ul>
+<h2 id="composing-a-course">Composing a course</h2>
+<p>Accounts with Learning edit access can build courses directly in the <strong>Compose</strong> tab.
+A course has a cover (title, description, author and
+image) and a list of lessons, quizzes and section headings that group them in
+the course menu. Each lesson is a scrolling stack of blocks:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td>text (a small Markdown subset), statement, quote, list</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>image, gallery (carousel or grid), video with WebVTT captions, audio with a transcript</td>
+</tr>
+<tr>
+<td>Interactive</td>
+<td>accordion, tabs, flashcards, process, labeled graphic, timeline, sorting activity</td>
+</tr>
+<tr>
+<td>Checks and flow</td>
+<td>knowledge check, continue (optionally waiting for the checks above it), button link, divider</td>
+</tr>
+</tbody>
+</table>
+<p>Quizzes draw from a question bank (one answer, several answers, true or
+false, fill in the blank, matching, or put in order), each with points and
+feedback. A quiz can shuffle, draw a set number of questions per attempt,
+limit attempts and show the right answers afterwards. Knowledge checks are
+reported as interactions too, but never count toward the score.</p>
+<p>Media can be an https link or a file uploaded to the design (PNG, JPEG, GIF,
+WebP, MP4, WebM, MP3, M4A, WAV, Ogg or WebVTT, up to 200 MB each). Uploads
+are checked by their first bytes, stored on the packages volume under
+<code>.design-assets/&lt;design id&gt;/</code>, and copied into <code>assets/</code> of every package
+built from the design. The editor's preview reads them through a short-lived
+token in the address, <code>/learn/design-assets/&lt;token&gt;/&lt;file&gt;</code>, because the
+preview is a sandboxed frame that sends no cookies.</p>
+<p>In the course settings, choose the accent colour and font, whether lessons
+open freely or in order, and what completes the course: passing a chosen quiz
+(which also gives the score) or finishing a share of the lessons. A lesson is
+finished when the learner reaches its end. The editor saves as you type,
+previews the lesson and block you are editing at desktop or phone width, and
+shows the manifest it will write and the SCORM interaction or xAPI statement
+each question records.</p>
+<table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Manifest</th>
+<th>What the course reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCORM 2004 (4th Edition)</td>
+<td><code>imsmanifest.xml</code>, with a primary objective at the scoring quiz's pass mark</td>
+<td>completion and success separately, scaled and raw score, progress, location, each answer with its latency</td>
+</tr>
+<tr>
+<td>SCORM 1.2</td>
+<td><code>imsmanifest.xml</code>, with <code>masteryscore</code></td>
+<td>passed, failed or completed, a score out of 100, lesson location, each answer</td>
+</tr>
+<tr>
+<td>xAPI</td>
+<td><code>tincan.xml</code>, with the course, each lesson and quiz, and each question</td>
+<td>initialized, experienced per lesson, answered per question, completed, passed or failed; resume data in the State API</td>
+</tr>
+</tbody>
+</table>
+<p>Learners resume where they left off: finished lessons, opened continue gates
+and quiz results are kept in <code>cmi.suspend_data</code> (or the xAPI State API).</p>
+<p>Every package is a manifest, one self-contained <code>index.html</code> with its player
+inline, and the uploaded media it uses, so it runs in any LMS. <strong>Download
+.zip</strong> gives you that file; <strong>Add to eLearnings</strong> adds it to Manage eLearnings as a new package,
+through the same checks as an upload, ready to place in Canvas. Each add is a
+new package, so attempts on an earlier version keep their own questions.
+Drafts live in the <code>course_designs</code> table of the learning database; a save
+made over someone else's newer save is refused rather than overwriting it.
+Drafts saved by the first version of Compose, which used flat pages, open as
+one lesson of text and image blocks and a quiz.</p>
+<p>The player is <code>dashboard/lib/learning/course-player/player.js</code> and
+<code>player.css</code>. After editing either, run <code>npm run build:player</code> to regenerate
+the embedded copy; a test fails while it is out of date.</p>
+<p>The correct answers travel inside the package, as they do in Storyline
+exports, so treat composed quizzes as practice and knowledge checks, not as
+secure exams.</p>
 <h2 id="settings">Settings</h2>
 <table>
 <thead>
@@ -2092,8 +2232,13 @@ page, only their length.</p>
 </tr>
 <tr>
 <td><code>LTI_CLIENT_ID</code></td>
-<td>yes</td>
-<td>The Canvas developer key's client id.</td>
+<td>one or both</td>
+<td>Client ID of the original Canvas developer key.</td>
+</tr>
+<tr>
+<td><code>LTI_CANVAS_REGISTRATIONS</code></td>
+<td>one or both</td>
+<td>JSON array of additional Canvas keys with an issuer and client ID per registration. See <a href="lti-setup.html#connect-another-canvas-instance">Connect another Canvas instance</a>.</td>
 </tr>
 <tr>
 <td><code>LTI_TOOL_PRIVATE_KEY</code></td>
@@ -2103,22 +2248,22 @@ page, only their length.</p>
 <tr>
 <td><code>LTI_PLATFORM_ISSUER</code></td>
 <td>no</td>
-<td><code>https://canvas.instructure.com</code> (default). Test and beta instances use <code>https://canvas.test.instructure.com</code> and <code>https://canvas.beta.instructure.com</code>.</td>
+<td>Issuer for <code>LTI_CLIENT_ID</code>. Defaults to <code>https://canvas.instructure.com</code>. Test and beta use <code>https://canvas.test.instructure.com</code> and <code>https://canvas.beta.instructure.com</code>.</td>
 </tr>
 <tr>
 <td><code>LTI_DEPLOYMENT_IDS</code></td>
 <td>no</td>
-<td>Comma-separated deployment ids to accept. Empty accepts any deployment of the client id.</td>
+<td>Comma-separated deployment IDs for <code>LTI_CLIENT_ID</code>. Empty accepts any deployment of that key.</td>
 </tr>
 <tr>
 <td><code>LTI_AUTH_LOGIN_URL</code>, <code>LTI_AUTH_TOKEN_URL</code>, <code>LTI_JWKS_URL</code></td>
 <td>no</td>
-<td>Follow the issuer: <code>sso.canvaslms.com</code> for production, <code>sso.test.canvaslms.com</code> or <code>sso.beta.canvaslms.com</code> for the test and beta instances. Set them only for a self-hosted Canvas.</td>
+<td>Overrides for <code>LTI_CLIENT_ID</code>. Canvas cloud defaults follow the issuer.</td>
 </tr>
 <tr>
 <td><code>LTI_TOKEN_AUDIENCE</code></td>
 <td>no</td>
-<td><code>aud</code> of the grade-token request. Defaults to the token URL.</td>
+<td><code>aud</code> of the grade-token request for <code>LTI_CLIENT_ID</code>. Defaults to the token URL.</td>
 </tr>
 <tr>
 <td><code>LTI_TOOL_KEY_ID</code></td>
@@ -2158,7 +2303,7 @@ page, only their length.</p>
 <tr>
 <td><code>LEARNING_DEMO_MODE</code></td>
 <td>no</td>
-<td><code>1</code> turns on <strong>Try a course</strong>: play any course as a made-up demo learner without Canvas. For local demos only.</td>
+<td><code>1</code> turns on <strong>Try an eLearning</strong>: play any course as a made-up demo learner without Canvas. For local demos only.</td>
 </tr>
 </tbody>
 </table>
@@ -2177,8 +2322,8 @@ page, only their length.</p>
 <li><strong>Set the keys and URLs</strong> above in <code>.env</code>. The dashboard container applies
    the learning migrations on start (<code>npm run migrate:learning</code> does the same
    by hand).</li>
-<li><strong>Give people access.</strong> Admins can see learning data. Anyone else needs
-   Settings, Accounts, Allow learning data.</li>
+<li><strong>Give people access.</strong> Admins can see learning data. In <strong>Settings → Manage accounts</strong>, grant other accounts
+   <strong>Learning → Read only</strong> or <strong>Read and edit</strong>.</li>
 <li><strong>Create the Canvas developer key</strong> (Canvas admin): Admin, Developer Keys,
    Developer Key, LTI Key. Choose Enter URL and paste
    <code>SUMMIT_PUBLIC_URL/lti/config</code>. Set the redirect URI to
@@ -2192,12 +2337,9 @@ page, only their length.</p>
 <li><strong>Place it.</strong> In Canvas, create an assignment, set the submission type to
    External Tool, find Summit learning and pick the course. Set the points.</li>
 </ol>
-<p><strong>Learning, Canvas</strong> in the dashboard checks each of these settings, lists the
-values to hand the Canvas admin, and has a <strong>Check the connection to Canvas</strong>
-button. It fetches Canvas's signing keys, fetches Summit's own key set through
-the public address, and asks Canvas for a grade token. That token only comes
-back once the developer key is on and points at this server, so a pass there
-means launches and grades will work.</p>
+<p><strong>Learning → Canvas</strong> lists the values to give the Canvas admin. Select
+<strong>Check Canvas connections</strong> to fetch Canvas's signing keys, check Summit's
+public key set, and request a grade token for each registered developer key.</p>
 <h2 id="testing-in-a-dev-course">Testing in a dev course</h2>
 <p>For the full walkthrough, including every Infisical secret, see <a href="lti-setup.html">Setting up
 the Canvas LTI tool</a>.</p>
@@ -2213,7 +2355,8 @@ gradebook like anyone's.</p>
 <li><strong>Ask the Canvas admin for a developer key.</strong> Send them the JSON URL and
    Redirect URI from that page. They create it with Enter URL, switch it on and
    send back the client id. Put it in <code>LTI_CLIENT_ID</code> and redeploy.</li>
-<li><strong>Check the connection to Canvas.</strong> All three should pass.</li>
+<li>Select <strong>Check Canvas connections</strong>. Check the signing keys and grade
+   token for the developer key, and the result for Summit's public key set.</li>
 <li><strong>Install it in the dev course:</strong> Settings, Apps, View App Configurations,</li>
 <li>App, By Client ID. Course admins or teachers can do this if the account
    allows it; otherwise the admin installs it in a sub-account.</li>
@@ -2240,16 +2383,16 @@ and why, without user ids. Common first-launch problems:</p>
 <td>The developer key's Redirect URIs don't include <code>SUMMIT_PUBLIC_URL/lti/launch</code>, or the key is off. Canvas shows its own error and never posts back.</td>
 </tr>
 <tr>
-<td><code>issuer ... is not LTI_PLATFORM_ISSUER</code></td>
-<td>A test or beta Canvas instance; set <code>LTI_PLATFORM_ISSUER</code> to match.</td>
+<td><code>No Canvas registration for issuer</code></td>
+<td>Check the issuer in the registration, including whether Canvas is production, test, or beta.</td>
 </tr>
 <tr>
-<td><code>client id ... is not LTI_CLIENT_ID</code></td>
-<td>The key was recreated; copy the new client id.</td>
+<td><code>No Canvas registration for client id</code></td>
+<td>Register the developer key's client ID for that issuer.</td>
 </tr>
 <tr>
-<td><code>deployment ... is not in LTI_DEPLOYMENT_IDS</code></td>
-<td>Installed somewhere new; add the id or empty the setting.</td>
+<td><code>Deployment ... is not allowed</code></td>
+<td>Add the deployment ID to that key's allowlist.</td>
 </tr>
 <tr>
 <td><code>login state unknown, expired or already used</code></td>
@@ -2272,7 +2415,7 @@ with its own two databases. Put course zips in
 <div class="highlight"><pre><span></span><code>tools/learning-demo/run.sh
 </code></pre></div>
 <p>It prints the address (<a href="http://localhost:3300/summit/dashboard/learning">http://localhost:3300/summit/dashboard/learning</a>)
-and a generated admin password. <strong>Try a course</strong> plays a course as demo
+and a generated admin password. <strong>Try an eLearning</strong> plays a course as demo
 learner A, B or C, with what Summit records shown live beside it. See
 <code>tools/learning-demo/README.md</code>, including sharing it on your tailnet with
 <code>tailscale serve</code>.</p>
@@ -2312,10 +2455,6 @@ npm<span class="w"> </span><span class="nb">test</span>
 <li><strong>Slides are read from Storyline's player.</strong> Other tools still get clicks,
   typing, media and tab switches, but their slides come only from what the
   course reports.</li>
-<li><strong>Login state is checked on the server only.</strong> It is single use and expires
-  in 10 minutes, but it is not tied to the browser with a cookie, because
-  cookies are unreliable in Canvas's iframe. The LTI platform storage
-  (postMessage) flow would close this; it's a follow-up.</li>
 <li><strong>Tokens ride in URLs.</strong> The commit beacon sent on page close can't carry
   headers, so the attempt token is in the query string. Pages send
   <code>Referrer-Policy: no-referrer</code> (<code>same-origin</code> for course files), and tokens

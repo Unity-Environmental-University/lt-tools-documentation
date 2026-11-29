@@ -272,7 +272,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../learning-design-extension/README.dist.html" class="md-nav__link">
+      <a href="../../learning-design-extension/index.html" class="md-nav__link">
         
   
   
@@ -300,7 +300,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../learning-design-extension/index.html" class="md-nav__link">
+      <a href="../../learning-design-extension/CONTRIBUTING.html" class="md-nav__link">
         
   
   
@@ -1155,6 +1155,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="5. Add the client id">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connect-another-canvas-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect another Canvas instance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1843,6 +1860,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="5. Add the client id">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connect-another-canvas-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect another Canvas instance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2045,13 +2079,18 @@ where <code>webhook/deploy_summit.sh</code> reads secrets from before it runs
 <tbody>
 <tr>
 <td><code>LTI_PLATFORM_ISSUER</code></td>
-<td>Testing on Unity's Canvas <strong>test</strong> or <strong>beta</strong> instance instead of production</td>
-<td><code>https://canvas.test.instructure.com</code> or <code>https://canvas.beta.instructure.com</code>. Production Canvas, including a dev course in it, needs nothing (default <code>https://canvas.instructure.com</code>).</td>
+<td>The key in <code>LTI_CLIENT_ID</code> belongs to Canvas test or beta</td>
+<td><code>https://canvas.test.instructure.com</code> or <code>https://canvas.beta.instructure.com</code>. The production default is <code>https://canvas.instructure.com</code>.</td>
 </tr>
 <tr>
 <td><code>LTI_DEPLOYMENT_IDS</code></td>
-<td>To accept launches only from specific installs</td>
-<td>The deployment id shown when the app is installed, comma-separated. Empty accepts any install of the key.</td>
+<td>To accept launches only from specific installs of <code>LTI_CLIENT_ID</code></td>
+<td>The deployment IDs shown when the app is installed, comma-separated. Empty accepts any install of the key.</td>
+</tr>
+<tr>
+<td><code>LTI_CANVAS_REGISTRATIONS</code></td>
+<td>To connect additional Canvas developer keys</td>
+<td>A JSON array. See <a href="#connect-another-canvas-instance">Connect another Canvas instance</a>.</td>
 </tr>
 <tr>
 <td><code>LTI_FRAME_ANCESTORS</code></td>
@@ -2088,8 +2127,10 @@ Canvas only ever sees the public half of the tool key, at <code>/lti/jwks</code>
    <code>https://ai2.unity.edu/summit/lti/jwks</code> in a browser <strong>off the university
    network</strong> (a phone on cellular works). Both must return JSON. Canvas
    fetches them from the internet.</li>
-<li>To let a non-admin account see learning data: Settings, Accounts, Allow
-   learning data.</li>
+<li>In <strong>Settings → Manage accounts</strong>, set <strong>Learning</strong> to <strong>Read only</strong> for
+   someone who reviews student records. Choose <strong>Read and edit</strong> for someone
+   who uploads or archives courses and re-sends grades. For a Learning-only
+   account, leave <strong>Game Analytics</strong> set to <strong>No access</strong>.</li>
 </ol>
 <h2 id="4-canvas-admin-create-the-developer-key">4. Canvas admin: create the developer key</h2>
 <p>Send the Canvas admin this:</p>
@@ -2110,14 +2151,13 @@ or emails. It asks for the Assignment and Grade Services scopes, for line
 items and scores, so scores can go to the gradebook. Its placements are
 Assignment Selection and Link Selection.</p>
 </blockquote>
-<p>If Canvas has a test instance and you'd rather start there, create the key in
-the test instance instead and set <code>LTI_PLATFORM_ISSUER</code> (step 2). Keys don't
-carry between instances.</p>
+<p>Create a developer key in each Canvas instance you want to connect. Use the
+same Summit configuration URL for all of them.</p>
 <h2 id="5-add-the-client-id">5. Add the client id</h2>
 <ol>
 <li>Add <code>LTI_CLIENT_ID</code> to Infisical and redeploy.</li>
-<li>On <strong>Learning, Canvas</strong>, select <strong>Check the connection to Canvas</strong>. All
-   three checks should pass:</li>
+<li>On <strong>Learning → Canvas</strong>, select <strong>Check Canvas connections</strong>. Check the
+   results for the developer key:</li>
 <li><strong>Canvas signing keys:</strong> Summit can reach Canvas.</li>
 <li><strong>Summit key set, from outside:</strong> Summit's public address serves its own
      key. A warning here only means the server can't reach its own public
@@ -2126,6 +2166,35 @@ carry between instances.</p>
      id. If this fails, the key is off, the client id is wrong, or the key's
      JWK URL isn't <code>https://ai2.unity.edu/summit/lti/jwks</code>.</li>
 </ol>
+<h3 id="connect-another-canvas-instance">Connect another Canvas instance</h3>
+<ol>
+<li>Create and enable an LTI developer key in that instance with the same
+   Summit JSON URL. Copy its client ID from Canvas.</li>
+<li>Keep the original <code>LTI_CLIENT_ID</code>, issuer, and deployment settings. In
+   Infisical, add an entry to <code>LTI_CANVAS_REGISTRATIONS</code> for the new key. Paste
+   the JSON array as the value, with client IDs in quotes.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Second campus"</span><span class="p">,</span><span class="w"> </span><span class="nt">"clientId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10000000000456"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Canvas Test"</span><span class="p">,</span><span class="w"> </span><span class="nt">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://canvas.test.instructure.com"</span><span class="p">,</span><span class="w"> </span><span class="nt">"clientId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10000000000789"</span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<ol>
+<li>Redeploy Summit, then select <strong>Check Canvas connections</strong> under
+   <strong>Learning → Canvas</strong>. Install the new key in its course using step 6.
+   Instructors can select the same uploaded package in each Canvas instance.</li>
+</ol>
+<p>Hosted Canvas accounts in the same environment share the issuer. Use
+<code>https://canvas.instructure.com</code> for production, including a dev course there.
+Use <code>https://canvas.test.instructure.com</code> or
+<code>https://canvas.beta.instructure.com</code> for the corresponding environments.
+Omit <code>issuer</code> for production. Set <code>deploymentIds</code> to an array of deployment IDs
+to restrict installs for that key. An empty or omitted array accepts any
+install of the key. For self-hosted Canvas, set its <code>issuer</code>, <code>authLoginUrl</code>,
+<code>authTokenUrl</code>, and <code>jwksUrl</code>. Set <code>tokenAudience</code> if it differs from the token
+URL. Add custom Canvas domains to <code>LTI_FRAME_ANCESTORS</code>.</p>
+<p>Summit uses the client ID saved on each assignment to send its grades. Keep a
+registration active while that key still has assignments or grades to resend.</p>
 <h2 id="6-install-the-tool-in-the-dev-course">6. Install the tool in the dev course</h2>
 <p>In the dev course: <strong>Settings</strong>, <strong>Apps</strong>, <strong>View App Configurations</strong>,
 <strong>+ App</strong>. Set Configuration Type to <strong>By Client ID</strong>, paste the client id
@@ -2148,6 +2217,14 @@ an explicit pass and zero for an explicit fail, even when the package reports
 a separate quiz score. An attempt without a pass/fail outcome stays ungraded.
 In Canvas, set <strong>Display Grade as</strong> to <strong>Complete/Incomplete</strong> and use a
 positive points value. Summit still records the original score for analytics.</p>
+<p>For SCORM packages, choose how Canvas grades each attempt. <strong>Keep the first
+grade sent</strong> freezes the result once Canvas accepts it. <strong>Keep the highest
+grade sent</strong> allows improvements, and <strong>Use the latest grade</strong> allows scores
+to rise or fall. <strong>Practice only</strong> saves work without sending grades. Existing
+links use the latest grade until you select a policy in the picker.
+Administrators can set the picker's initial selection with
+<code>LEARNING_DEFAULT_SCORM_GRADE_POLICY</code> (<code>first</code>, <code>highest</code>, <code>latest</code>, or
+<code>practice</code>). Instructors can override it for each assignment.</p>
 <p>A module item works too (Add item, External Tool, Summit learning), but
 without an assignment there is no gradebook column, so no score is sent.</p>
 <h2 id="8-test-as-a-student">8. Test as a student</h2>
@@ -2186,16 +2263,20 @@ failed, and why. No user ids are kept there.</p>
 <td>The developer key's Redirect URIs must include <code>https://ai2.unity.edu/summit/lti/launch</code>, and the key must be On.</td>
 </tr>
 <tr>
-<td><code>issuer ... is not LTI_PLATFORM_ISSUER</code></td>
-<td>The key is in a test or beta instance; set <code>LTI_PLATFORM_ISSUER</code>.</td>
+<td><code>No Canvas registration for issuer</code></td>
+<td>Check the issuer in the registration, including whether Canvas is production, test, or beta.</td>
 </tr>
 <tr>
-<td><code>client id ... is not LTI_CLIENT_ID</code></td>
-<td>The key was recreated; copy the new client id.</td>
+<td><code>No Canvas registration for client id</code></td>
+<td>Register the developer key's client ID for that issuer.</td>
 </tr>
 <tr>
-<td><code>deployment ... is not in LTI_DEPLOYMENT_IDS</code></td>
-<td>Add the new install's deployment id, or empty the setting.</td>
+<td><code>Canvas must send client_id</code></td>
+<td>Canvas sent no client ID and the issuer has multiple keys. Check the launch configuration in Canvas.</td>
+</tr>
+<tr>
+<td><code>Deployment ... is not allowed</code></td>
+<td>Add the deployment ID to that key's allowlist.</td>
 </tr>
 <tr>
 <td><code>login state unknown, expired or already used</code></td>

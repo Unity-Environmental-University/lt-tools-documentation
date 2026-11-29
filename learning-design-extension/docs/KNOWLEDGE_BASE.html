@@ -274,7 +274,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../README.dist.html" class="md-nav__link">
+      <a href="../index.html" class="md-nav__link">
         
   
   
@@ -302,7 +302,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../index.html" class="md-nav__link">
+      <a href="../CONTRIBUTING.html" class="md-nav__link">
         
   
   
@@ -502,10 +502,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#pr-build" class="md-nav__link">
+  <a href="#build-testing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PR Build
+        Build Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#version-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#production-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production Deploy
       
     </span>
   </a>
@@ -525,6 +547,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Tips/Tricks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#testing-changes-to-ueu-canvas-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing changes to ueu-canvas locally
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1874,10 +1913,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#pr-build" class="md-nav__link">
+  <a href="#build-testing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PR Build
+        Build Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#version-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#production-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production Deploy
       
     </span>
   </a>
@@ -1897,6 +1958,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Tips/Tricks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#testing-changes-to-ueu-canvas-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing changes to ueu-canvas locally
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1943,17 +2021,54 @@ has a different attribute value.</p>
 <p><strong>Check the current page's hostname</strong></p>
 <p>When checking whether the current page URL belongs to a trusted host, parse the URI with <code>new URL()</code> and check the <code>hostname</code> property: <code>new URL(document.documentURI).hostname.endsWith(".instructure.com")</code>. Never use <code>.includes()</code> on a raw URL string to check the host — a URL like <code>https://evil.com/?r=https://unity.instructure.com</code> would falsely pass. See <a href="../src/content/index.ts">content/index.ts</a>.</p>
 <h2 id="github-actions">GitHub Actions</h2>
-<p>There are currently two active GitHub Action Workflows:</p>
+<p>There are currently four active GitHub Action Workflows:</p>
 <h3 id="push-test">Push Test</h3>
 <p>On every commit, this action runs runs test coverage, linting and typechecking on the code to ensure that changes haven't caused any errors.</p>
-<h3 id="pr-build">PR Build</h3>
+<h3 id="build-testing">Build Testing</h3>
 <p>On every pull request, this workflow will lint, typecheck and test the code and then create a build artifact that it will comment in the pull request, this makes it easier for a user to pull the built extension and test.</p>
+<h3 id="version-check">Version Check</h3>
+<p>Checks pull requests to main to make sure the version number in package and package-lock have been updated. This is to prevent issues in production deploys. A second version exists that skips the check if the changes are only .md, .yml, or .yaml files. This allows the documentation and workflow files to be iterated separetly from a publishes.</p>
+<h3 id="production-deploy">Production Deploy</h3>
+<p>On a merged pull request to main that has more that documentation and workflow files, the build process runs. More on the build process can be found <a href="docs/BUILD_PROCESS.md">here</a>.</p>
 <h2 id="tipstricks">Tips/Tricks</h2>
 <ul>
-<li>npm run build:dev will build the extension at ../lxd-extension-build to create a local build. This was created so you could keep the released version along side a local version for testing</li>
+<li><code>npm run build</code> writes the production extension to <code>dist/</code> inside this repository. Load that folder as an unpacked extension, then reload the extension and existing Canvas tabs after rebuilding.</li>
+<li><code>npm run build:dev</code> writes to <code>lxd-extension-build/</code> inside this repository with a separate local extension identity, so it can coexist with the released extension. <code>npm run watch:dev</code> rebuilds the same folder on changes.</li>
 <li>A Canvas test environment exists at https://unity.test.instructure.com/.</li>
 <li>I find myself using a test course in the live Canvas more often, which allows me to reset and pull any course in.</li>
 </ul>
+<h3 id="testing-changes-to-ueu-canvas-locally">Testing changes to ueu-canvas locally</h3>
+<p>I've found situations where I need to make sure changes to ueu-canvas don't break things in the extension. Below is my preferred way of doing so.</p>
+<ol>
+<li>
+<p>Build and pack ueu-canvas
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;<span class="nb">local</span><span class="w"> </span>ueu-canvas<span class="w"> </span>repo&gt;
+npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>pack<span class="w">     </span><span class="c1"># creates ueu-ueu-canvas-&lt;version&gt;.tgz</span>
+</code></pre></div></p>
+</li>
+<li>
+<p>Install the tarball into lxd-tools and clear the webpack cache
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;<span class="nb">local</span><span class="w"> </span>lxd-tools<span class="w"> </span>repo&gt;
+npm<span class="w"> </span>install<span class="w"> </span>--no-save<span class="w"> </span>&lt;<span class="nb">local</span><span class="w"> </span>ueu-canvas<span class="w"> </span>repo&gt;/ueu-ueu-canvas-&lt;version&gt;.tgz
+rm<span class="w"> </span>-rf<span class="w"> </span>node_modules/.cache/webpack/default-development
+</code></pre></div></p>
+</li>
+<li>
+<p>Test</p>
+</li>
+<li>
+<p>After testing, restore the registry version and clear the cache again
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;<span class="nb">local</span><span class="w"> </span>lxd-tools<span class="w"> </span>repo&gt;
+npm<span class="w"> </span>install
+rm<span class="w"> </span>-rf<span class="w"> </span>node_modules/.cache/webpack/default-development
+</code></pre></div></p>
+</li>
+<li>
+<p><code>--no-save</code> leaves <code>package.json</code> and the lockfile untouched.</p>
+</li>
+<li>Clear the cache after each install, not just once. Webpack caches the previous build of <code>ueu-canvas</code>, so without the wipe you may test stale code.</li>
+<li>Re-run <code>npm run build &amp;&amp; npm pack</code> and repeat steps 2-3 after every change to <code>ueu-canvas</code>.</li>
+</ol>
 
 
 

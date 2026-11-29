@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://unity-environmental-university.github.io/lt-tools-documentation/learning-design-extension/README.dist.html">
+        <link rel="canonical" href="https://unity-environmental-university.github.io/lt-tools-documentation/learning-design-extension/CONTRIBUTING.html">
       
       
-        <link rel="prev" href="../index.html">
+        <link rel="prev" href="index.html">
       
       
-        <link rel="next" href="index.html">
+        <link rel="next" href="docs/BUILD_PROCESS.html">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>User Guide - Learning Technology Tools Portal</title>
+        <title>Developer Guide - Learning Technology Tools Portal</title>
       
     
     
@@ -66,7 +66,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lxd-chrome-extension" class="md-skip">
+        <a href="#contributing-to-the-lxd-extension" class="md-skip">
           Skip to content
         </a>
       
@@ -102,7 +102,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              User Guide
+              Developer Guide
             
           </span>
         </div>
@@ -271,6 +271,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -290,7 +318,7 @@
   <span class="md-ellipsis">
     
   
-    User Guide
+    Developer Guide
   
 
     
@@ -301,14 +329,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="README.dist.html" class="md-nav__link md-nav__link--active">
+      <a href="CONTRIBUTING.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    User Guide
+    Developer Guide
   
 
     
@@ -334,44 +362,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#getting-started" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation
+        Getting Started
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#updating" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Updating
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#features" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Features
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Features">
+    <nav class="md-nav" aria-label="Getting Started">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#extension-popup" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Extension Popup
+        Prerequisites
       
     </span>
   </a>
@@ -379,10 +385,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#course-navigation-buttons" class="md-nav__link">
+  <a href="#step-by-step-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Course Navigation Buttons
+        Step-by-Step Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step-by-Step Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-create-a-local-branch-of-lxd-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Create a Local Branch of lxd-tools
       
     </span>
   </a>
@@ -390,10 +408,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#quick-course-search-keyboard-shortcut" class="md-nav__link">
+  <a href="#2-starting-development" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick Course Search (Keyboard Shortcut)
+        2. Starting Development
       
     </span>
   </a>
@@ -401,10 +419,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#links-button" class="md-nav__link">
+  <a href="#3-testing-your-changes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Links Button
+        3. Testing Your Changes
       
     </span>
   </a>
@@ -412,10 +430,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#modules-page" class="md-nav__link">
+  <a href="#4-finalizing-your-changes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Modules Page
+        4. Finalizing Your Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publishing-the-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publishing the Extension
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Publishing the Extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-prepare-your-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Prepare Your Branches
       
     </span>
   </a>
@@ -423,10 +474,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rubric-reordering" class="md-nav__link">
+  <a href="#2-update-the-version-number" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rubric Reordering
+        2. Update the Version Number
       
     </span>
   </a>
@@ -434,10 +485,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#speedgrader-rubric-score-exports" class="md-nav__link">
+  <a href="#4-build-locally-and-test-manually" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SpeedGrader — Rubric Score Exports
+        4. Build Locally and Test Manually
       
     </span>
   </a>
@@ -445,10 +496,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#syllabus-import-week-1-materials" class="md-nav__link">
+  <a href="#5-publish-the-extension" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Syllabus — Import Week 1 Materials
+        5. Publish the Extension
       
     </span>
   </a>
@@ -456,10 +507,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#large-image-warning" class="md-nav__link">
+  <a href="#6-communicate-finalize-the-release" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Large Image Warning
+        6. Communicate &amp; Finalize the Release
       
     </span>
   </a>
@@ -467,43 +518,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#home-tile-image-generator" class="md-nav__link">
+  <a href="#summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Home Tile Image Generator
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#version-update-notice" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Version Update Notice
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#admin-panel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Admin Panel
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#faculty-reporting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Faculty Reporting
+        Summary
       
     </span>
   </a>
@@ -515,49 +533,10 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#keyboard-shortcuts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Keyboard Shortcuts
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="index.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Developer Guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1872,44 +1851,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#getting-started" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation
+        Getting Started
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#updating" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Updating
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#features" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Features
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Features">
+    <nav class="md-nav" aria-label="Getting Started">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#extension-popup" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Extension Popup
+        Prerequisites
       
     </span>
   </a>
@@ -1917,10 +1874,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#course-navigation-buttons" class="md-nav__link">
+  <a href="#step-by-step-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Course Navigation Buttons
+        Step-by-Step Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step-by-Step Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-create-a-local-branch-of-lxd-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Create a Local Branch of lxd-tools
       
     </span>
   </a>
@@ -1928,10 +1897,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#quick-course-search-keyboard-shortcut" class="md-nav__link">
+  <a href="#2-starting-development" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick Course Search (Keyboard Shortcut)
+        2. Starting Development
       
     </span>
   </a>
@@ -1939,10 +1908,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#links-button" class="md-nav__link">
+  <a href="#3-testing-your-changes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Links Button
+        3. Testing Your Changes
       
     </span>
   </a>
@@ -1950,98 +1919,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#modules-page" class="md-nav__link">
+  <a href="#4-finalizing-your-changes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Modules Page
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#rubric-reordering" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Rubric Reordering
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#speedgrader-rubric-score-exports" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SpeedGrader — Rubric Score Exports
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#syllabus-import-week-1-materials" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Syllabus — Import Week 1 Materials
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#large-image-warning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Large Image Warning
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#home-tile-image-generator" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Home Tile Image Generator
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#version-update-notice" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Version Update Notice
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#admin-panel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Admin Panel
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#faculty-reporting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Faculty Reporting
+        4. Finalizing Your Changes
       
     </span>
   </a>
@@ -2052,15 +1933,92 @@
     </nav>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#keyboard-shortcuts" class="md-nav__link">
+  <a href="#publishing-the-extension" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Keyboard Shortcuts
+        Publishing the Extension
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Publishing the Extension">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-prepare-your-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Prepare Your Branches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-update-the-version-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Update the Version Number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-build-locally-and-test-manually" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Build Locally and Test Manually
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-publish-the-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Publish the Extension
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-communicate-finalize-the-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Communicate &amp; Finalize the Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2084,224 +2042,126 @@
   
 
 
-<h1 id="lxd-chrome-extension">LXD Chrome Extension</h1>
-<p>This extension is for use by Unity Environmental University Learning Experience Designers working in Canvas.</p>
-<hr />
-<p>Source repository: https://github.com/Unity-Environmental-University/lxd-tools</p>
-<hr />
-<h2 id="installation">Installation</h2>
-<p>For most people who use this extension at Unity, it should now automatically install on your laptop. If it doesn't, you can follow the steps below:</p>
+<h1 id="contributing-to-the-lxd-extension">Contributing to the LXD Extension</h1>
+<p>This is the developer guide for the LXD extension. To install and use the extension, see the <a href="index.html">README</a>.</p>
+<p>Production builds (<code>npm run build</code>) are written to <code>dist/</code> inside this repository.
+Load that folder as an unpacked extension, then reload the extension and refresh
+Canvas tabs after rebuilding. <code>npm run build:dev</code> and <code>npm run watch:dev</code> use
+repo-local <code>lxd-extension-build/</code> with a separate local extension identity.
+Older builds used <code>../dist/</code>; check the loaded directory if an old version persists.</p>
+<p>Current automated release behavior is documented in <a href="docs/BUILD_PROCESS.html">docs/BUILD_PROCESS.md</a>.</p>
+<h2 id="getting-started">Getting Started</h2>
+<p>This guide will walk you through setting up your local development environment for the LXD extension. Follow the steps below to create your local branches, install dependencies, build local changes, and test your work.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li><a href="https://git-scm.com/install/"><strong>Git:</strong></a> Ensure you have Git installed and configured.</li>
+<li><strong><a href="https://nodejs.org/en/download">Node.js</a> &amp; <a href="https://docs.npmjs.com/downloading-and-installing-node-js-and-npm">npm</a>:</strong> Verify that your Node.js and npm installations are up-to-date.</li>
+<li><strong>Existing Tools:</strong></li>
+<li><a href="https://github.com/Unity-Environmental-University/lxd-tools"><strong>lxd-tools</strong></a> repository</li>
+<li><a href="https://desktop.github.com/download/"><strong>GitHub Desktop</strong></a>(optional): Depending on your familiarity working with Git in the command line, GitHub Desktop may be a helpful tool for pulling repos and committing your code changes.</li>
+</ul>
+<h3 id="step-by-step-setup">Step-by-Step Setup</h3>
+<h4 id="1-create-a-local-branch-of-lxd-tools">1. Create a Local Branch of lxd-tools</h4>
 <ol>
-<li>Clone this repository</li>
-<li>If you have GitHub Desktop installed, select <strong>Code</strong> → <strong>Open with GitHub Desktop</strong></li>
-<li>Otherwise, select <strong>Code</strong> → <strong>Download ZIP</strong>, then extract the zip and place the folder somewhere easy to find</li>
-<li>Load the extension into Chrome:</li>
-<li>Go to <code>chrome://extensions</code></li>
-<li>Enable <strong>Developer Mode</strong> (toggle in the top-right corner)</li>
-<li>Click <strong>Load unpacked</strong> and select the folder where you placed the extension files</li>
+<li>Clone the <code>lxd-tools</code> repository:</li>
 </ol>
-<p>Full walkthrough: https://webkul.com/blog/how-to-install-the-unpacked-extension-in-chrome/</p>
-<h2 id="updating">Updating</h2>
+<p><code>git clone &lt;URL_TO_LXD_TOOLS_REPOSITORY&gt;</code></p>
+<p><code>cd lxd-tools</code></p>
 <ol>
-<li>If you are using GitHub Desktop, pull the latest version of this repository</li>
-<li>If you downloaded a ZIP:</li>
-<li>Download a fresh ZIP and extract it</li>
-<li>Replace all files in your original installation folder with the new ones, keeping the same filenames</li>
-<li>Go to <code>chrome://extensions</code> and click the <strong>Update</strong> button at the top of the page</li>
+<li>Install dependencies:</li>
 </ol>
-<p>GitHub Desktop download: https://desktop.github.com/</p>
-<hr />
-<h2 id="features">Features</h2>
-<h3 id="extension-popup">Extension Popup</h3>
-<p>Click the extension icon in your browser toolbar (or press <strong>Alt+Shift+F</strong>) to open the popup panel. From here you can:</p>
-<ul>
-<li><strong>Search for courses</strong> by course code and jump directly to them in Canvas</li>
-<li><strong>Filter by subaccount</strong> (Distance Education, Distance Education Development, Unity College)</li>
-<li><strong>Open Salesforce reports</strong> with one click:</li>
-<li>Undergrad Section Check</li>
-<li>Grad Section Check</li>
-<li>Unique Course Offerings by Term</li>
-<li><strong>Save your OpenAI API key</strong> (used by AI-powered features in the extension — see Advanced Options)</li>
-</ul>
-<hr />
-<h3 id="course-navigation-buttons">Course Navigation Buttons</h3>
-<p>When viewing any Canvas course, the extension adds buttons to the top of the page:</p>
-<table>
-<thead>
-<tr>
-<th>Button</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>DEV</strong></td>
-<td>Opens the DEV_ version of this course in a new tab</td>
-</tr>
-<tr>
-<td><strong>BP</strong></td>
-<td>Opens the Blueprint version of this course in a new tab</td>
-</tr>
-<tr>
-<td><strong>BPs</strong></td>
-<td>Shows a list of all available Blueprint versions of this course</td>
-</tr>
-<tr>
-<td><strong>SECTIONS</strong></td>
-<td>Opens all student sections linked to this Blueprint</td>
-</tr>
-</tbody>
-</table>
-<p>These buttons try to take you to the same page you are currently on (e.g., the same assignment or discussion) in the corresponding course version. If a matching page is not found, the course home page opens instead.</p>
-<hr />
-<h3 id="quick-course-search-keyboard-shortcut">Quick Course Search (Keyboard Shortcut)</h3>
-<p>Press <strong>Alt+Shift+F</strong> to open a quick-search dialog. You can type:</p>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>DEV_TEST000</code></td>
-<td>Navigate directly to that course</td>
-</tr>
-<tr>
-<td><code>w2a</code></td>
-<td>Open all assignments in Week 2</td>
-</tr>
-<tr>
-<td><code>w2q</code></td>
-<td>Open all quizzes in Week 2</td>
-</tr>
-<tr>
-<td><code>w2d</code></td>
-<td>Open all discussions in Week 2</td>
-</tr>
-<tr>
-<td><code>w3d2</code></td>
-<td>Go to the second discussion in Week 3</td>
-</tr>
-<tr>
-<td><code>w1d0</code></td>
-<td>Go to the course Introduction (usually Week 1, Discussion 0)</td>
-</tr>
-<tr>
-<td><code>DEV_TEST000\|w3q1</code></td>
-<td>Go to the first quiz in Week 3 of a different course</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="links-button">Links Button</h3>
-<p>On any Canvas content page (pages, assignments, discussions), a <strong>Links</strong> button appears in the header. Clicking it opens all external links and file links embedded in that page in new tabs at once — useful for quickly checking that all resources in a lesson are accessible.</p>
-<hr />
-<h3 id="modules-page">Modules Page</h3>
-<p>When viewing the Modules page of a course, the extension adds two buttons to the header:</p>
-<ul>
-<li><strong>Lock All</strong> <em>(Blueprint courses only)</em> — Locks every module item in the Blueprint with a single click. The page reloads automatically when done.</li>
-<li><strong>Adjust Due Dates</strong> — Prompts you for a number of days, then shifts all assignment due dates in the course by that amount. Useful when copying a course to a new term.</li>
-</ul>
-<hr />
-<h3 id="rubric-reordering">Rubric Reordering</h3>
-<p>When editing a rubric, the extension adds reordering controls to each rubric criterion row:</p>
-<ul>
-<li><strong>↑ / ↓ buttons</strong> to move a criterion up or down</li>
-<li><strong>Drag and drop</strong> rows to reorder them directly (the dragged row turns semi-transparent, and a blue border shows the drop target)</li>
-</ul>
-<p>The reorder controls appear when you enter edit mode and disappear when you save or cancel.</p>
-<hr />
-<h3 id="speedgrader-rubric-score-exports">SpeedGrader — Rubric Score Exports</h3>
-<p>On the Canvas SpeedGrader page, the extension adds export buttons to the gradebook header:</p>
-<table>
-<thead>
-<tr>
-<th>Button</th>
-<th>What it exports</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Rubrics: Assignment</strong></td>
-<td>Rubric scores for the current assignment → <code>Rubric Scores {AssignmentName}.csv</code></td>
-</tr>
-<tr>
-<td><strong>Rubrics: Section</strong></td>
-<td>Rubric scores for all assignments in the course → <code>Rubric Scores {CourseCode}.csv</code></td>
-</tr>
-<tr>
-<td><strong>...</strong> (three dots)</td>
-<td>Opens a date-range picker to export scores for a specific term window → <code>{CourseCode}-{StartDate}-{EndDate}.csv</code></td>
-</tr>
-</tbody>
-</table>
-<p>A loading indicator appears while the export is being generated.</p>
-<hr />
-<h3 id="syllabus-import-week-1-materials">Syllabus — Import Week 1 Materials</h3>
-<p>On the Course Syllabus page, an <strong>Import Wk1 Mats</strong> button appears above the "Week 1 Learning Materials" section. Clicking it:</p>
+<p><code>npm install</code></p>
+<p>Note: These dependencies are also defined in the package.json of lxd-tools.</p>
+<h4 id="2-starting-development">2. Starting Development</h4>
 <ol>
-<li>Reads the course's "Week 1 Learning Materials" page</li>
-<li>Extracts all video embeds and learning material boxes from that page</li>
-<li>Replaces the existing syllabus content in that section with the imported materials</li>
-<li>Resizes embedded video iframes to fit the syllabus layout</li>
+<li>
+<p>At this point, you should test if you're able to build the extension locally. In the <code>lxd-tools</code> directory, run <code>npm run build</code>. If that fails, you will need to address any errors.</p>
+</li>
+<li>
+<p>If your build is successful, you are ready to start working on code. Work can be done either in the current release branch(for small changes), your own testing branch, or a feature branch(if the work you're doing will go on to be it's own feature.) Make sure you checkout/create a branch that isn't main before you begin working.</p>
+</li>
+<li>
+<p>After you made changes, please document them in the Unreleased section of the <a href="CHANGELOG.html">change log</a></p>
+</li>
 </ol>
-<p>The page reloads automatically after a successful import.</p>
-<hr />
-<h3 id="large-image-warning">Large Image Warning</h3>
-<p>When editing a Canvas page that contains a banner image wider than 2000px, the extension displays a prominent warning around the image. A <strong>Try Resize</strong> button appears — clicking it attempts to resize the image to 1200px wide.</p>
-<hr />
-<h3 id="home-tile-image-generator">Home Tile Image Generator</h3>
-<p>On a course's Module Home section, a <strong>Generate Home Tiles</strong> button appears. This tool automatically creates marketing thumbnail images for the course:</p>
+<h4 id="3-testing-your-changes">3. Testing Your Changes</h4>
+<ol>
+<li>
+<p>Once the local build is working and you're in a non-main branch, you can make changes to the code and test them in the browser. <code>npm run build</code> will output a dist folder that you can load into the browser. <code>npm run watch</code> does the same, but rebuilds every time you make a change in the code. <code>npm run build:dev</code> and <code>npm run watch:dev</code> do the same thing but output to lxd-extension-build and have -local on the version number and (Local) in the title, which makes it a bit easier to know which is which if you load it alongside the production extension.</p>
+</li>
+<li>
+<p>Jest is the testing suite used for unit testing. Any time you change code, you should run the tests to make sure they still pass. Tests can be run with the command <code>npm test</code>.</p>
+</li>
+</ol>
+<h4 id="4-finalizing-your-changes">4. Finalizing Your Changes</h4>
 <ul>
-<li><strong>Use Course Image</strong> checkbox — uses the course's banner image as the source (checked by default)</li>
-<li><strong>Module Number</strong> field — specify a module number as the image source (use <code>0</code> for the course-level image)</li>
-<li>Click <strong>Generate</strong> to produce two image files:</li>
-<li><code>{CourseCode}DetailImage.png</code> (1920px wide)</li>
-<li><code>{CourseCode}ListImage.png</code> (600px wide)</li>
-<li>A <strong>Salesforce Image Download</strong> button is also available to extract and download course images in Salesforce-compatible formats</li>
+<li>Features that have passed testing and are ready to go into the extension can be pushed to the current release branch.</li>
+<li>Features that still need work may be best placed in their own feature branch.</li>
 </ul>
-<hr />
-<h3 id="version-update-notice">Version Update Notice</h3>
-<p>If a newer version of the extension is available, a banner appears on Canvas course pages alerting you:</p>
-<blockquote>
-<p><em>You are not running the latest version (X.X.X) of the extension. You are running Y.Y.Y.</em></p>
-</blockquote>
-<p>Follow the <a href="#updating">Updating</a> steps above to get the latest version.</p>
-<hr />
-<h3 id="admin-panel">Admin Panel</h3>
-<p>On course Settings and publishing pages, an <strong>Admin</strong> button opens a modal with tools for bulk operations across multiple courses:</p>
+<h2 id="publishing-the-extension">Publishing the Extension</h2>
+<p>This guide explains how to publish the LXD Extension.</p>
+<h3 id="1-prepare-your-branches">1. Prepare Your Branches</h3>
 <ul>
-<li><strong>Search courses</strong> by code or name, with filters for Blueprints, Legacy BPs, Dev copies, and Sections</li>
-<li><strong>Select and run validations</strong> to check course content against defined standards</li>
-<li><strong>View results</strong> showing which courses passed or failed, with direct links to each course</li>
-<li><strong>Sync Blueprint</strong> — trigger a Blueprint sync from the server for any Blueprint course</li>
+<li><strong>Merge Changes Down:</strong><br />
+   Ensure that finished code in feature or development branches are merged down into the release branch.</li>
+<li><strong>Push Commits:</strong><br />
+   Before starting the publishing process, verify that all users' finished changes on the release branch have been pushed to the remote repository.</li>
 </ul>
-<hr />
-<h3 id="faculty-reporting">Faculty Reporting</h3>
-<p>On Canvas account/admin pages, a <strong>Reporting</strong> button opens a modal where you can:</p>
+<h3 id="2-update-the-version-number">2. Update the Version Number</h3>
 <ul>
-<li>Select one or more terms</li>
-<li>Find all instructors active in those terms</li>
-<li>View a list of courses for those terms</li>
+<li><strong>Increment the Version:</strong></li>
+<li>Run <code>npm version &lt;new version&gt;</code> (e.g., <code>npm version 3.3.1</code>, or <code>npm version patch</code>). This updates <code>package.json</code> <strong>and</strong> both version fields in <code>package-lock.json</code> together, so type the version only once. The repo's <code>.npmrc</code> sets <code>git-tag-version=false</code>, so this does not create a commit or tag; the deploy workflow creates the <code>v</code>-prefixed tag and the GitHub Release.</li>
+<li>
+<p>Don't edit the <code>version</code> field in <code>package.json</code> by hand: the PR's Version Check fails if <code>package-lock.json</code> doesn't match.</p>
+</li>
+<li>
+<p>Versioning in incremented based on the following:</p>
+<p>+0.0.0.1 for a hotfix
++0.0.1 for sprint-based releases
++0.1 for feature releases
++1.0 for massive changes</p>
+</li>
 </ul>
-<hr />
-<h2 id="keyboard-shortcuts">Keyboard Shortcuts</h2>
-<table>
-<thead>
-<tr>
-<th>Shortcut</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Alt+Shift+F</strong></td>
-<td>Open the extension popup / quick course search</td>
-</tr>
-</tbody>
-</table>
+<h3 id="4-build-locally-and-test-manually">4. Build Locally and Test Manually</h3>
+<ul>
+<li><strong>Build the extension locally for testing</strong></li>
+</ul>
+<p>Run <code>npm run build</code> to build the extension locally</p>
+<ul>
+<li><strong>Test the Local Build Version:</strong><br />
+   Perform a manual test of the extension in its intended environment. Verify that all functionalities work as expected.</li>
+</ul>
+<h3 id="5-publish-the-extension">5. Publish the Extension</h3>
+<p>Publishing is automated; there is no local publish command. Before merging, rename the <code>Unreleased</code> heading in <a href="CHANGELOG.html">CHANGELOG.md</a> to the new version (and add a fresh <code>Unreleased</code> section above it), since those entries become the GitHub Release notes.</p>
+<p>Merging the release branch into <code>main</code> (through a pull request) starts the <strong>Deploy Extension Updates</strong> workflow, which:</p>
+<ul>
+<li>Fails if the version in <code>package.json</code> has already been deployed.</li>
+<li>Builds the extension and signs the Chrome (<code>.crx</code>) and Firefox (<code>.xpi</code>) packages.</li>
+<li>Pushes a <code>release/&lt;version&gt;</code> branch.</li>
+<li>Creates the <code>v&lt;version&gt;</code> tag and a GitHub Release with the changelog notes, the <code>.crx</code>, the <code>.xpi</code>, and a zip of the unpacked build.</li>
+</ul>
+<p>See <a href="docs/BUILD_PROCESS.html">docs/BUILD_PROCESS.md</a> for details, including how to re-run a failed deploy. PRs to main are blocked if the test workflow or version check workflow fails.</p>
+<h3 id="6-communicate-finalize-the-release">6. Communicate &amp; Finalize the Release</h3>
+<ul>
+<li><strong>Notify the Team:</strong><br />
+   Let everyone know about the new release. The people that use the extension are in The Mighty LXD Team chat on Microsoft Teams. Let them know there's a new version of the extension, including a few top level details about what is new.</li>
+</ul>
+<h3 id="summary">Summary</h3>
+<ol>
+<li><strong>Merge Changes Down:</strong></li>
+<li>Consolidate updates from various branches into the release branch.</li>
+<li><strong>Increment the Version:</strong></li>
+<li>Run <code>npm version &lt;new version&gt;</code> (updates <code>package.json</code> and <code>package-lock.json</code>; no commit or tag is made).</li>
+<li><strong>Build Locally</strong></li>
+<li>Run <code>npm run build</code> to build the extension locally for testing.</li>
+<li><strong>Manual Testing:</strong></li>
+<li>Manually verify that the extension works as intended.</li>
+<li><strong>Publish:</strong></li>
+<li>Move the version's entries in <code>CHANGELOG.md</code> under a heading for the new version.</li>
+<li>Merge changes in lxd-tools to main; the deploy workflow publishes the extension automatically.</li>
+<li><strong>Notify the Team:</strong></li>
+<li>Communicate the new release to the team.</li>
+</ol>
 
 
 

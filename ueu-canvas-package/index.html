@@ -272,7 +272,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../learning-design-extension/README.dist.html" class="md-nav__link">
+      <a href="../learning-design-extension/index.html" class="md-nav__link">
         
   
   
@@ -300,7 +300,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../learning-design-extension/index.html" class="md-nav__link">
+      <a href="../learning-design-extension/CONTRIBUTING.html" class="md-nav__link">
         
   
   
@@ -597,10 +597,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Test">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tag-a-release-to-get-auto-publish-to-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -610,9 +609,15 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#testing-changes-to-ueu-canvas-locally-with-lxd-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing changes to ueu-canvas locally with lxd-tools
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1781,10 +1786,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Test">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tag-a-release-to-get-auto-publish-to-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1794,9 +1798,15 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#testing-changes-to-ueu-canvas-locally-with-lxd-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing changes to ueu-canvas locally with lxd-tools
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1844,11 +1854,43 @@
 <h2 id="test">Test</h2>
 <div class="highlight"><pre><span></span><code>npx<span class="w"> </span>jest
 </code></pre></div>
-<h3 id="tag-a-release-to-get-auto-publish-to-run">Tag a release to get auto-publish to run</h3>
+<h2 id="tag-a-release-to-get-auto-publish-to-run">Tag a release to get auto-publish to run</h2>
+<p>First merge a version bump of <code>package.json</code> to <code>main</code>. The publish workflow refuses a tag that does not equal <code>v&lt;package.json version&gt;</code> or that points at a commit not on <code>main</code>. The publish job runs in the <code>npm-publish</code> environment, so it waits for approval when that environment has required reviewers. Push one release tag at a time. A publish run that has started blocks later ones until it finishes, including while it waits for approval, so a tag pushed meanwhile queues as pending. GitHub keeps only one pending publish run, so a further tag pushed while one is pending cancels the pending run, and that version is not published.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>v1.1.1
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v1.1.1
 </code></pre></div>
+<h2 id="testing-changes-to-ueu-canvas-locally-with-lxd-tools">Testing changes to ueu-canvas locally with lxd-tools</h2>
+<ol>
+<li>
+<p>Build and pack ueu-canvas
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;<span class="nb">local</span><span class="w"> </span>ueu-canvas<span class="w"> </span>repo&gt;
+npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>pack<span class="w">     </span><span class="c1"># creates ueu-ueu-canvas-&lt;version&gt;.tgz</span>
+</code></pre></div></p>
+</li>
+<li>
+<p>Install the tarball into lxd-tools and clear the webpack cache
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;<span class="nb">local</span><span class="w"> </span>lxd-tools<span class="w"> </span>repo&gt;
+npm<span class="w"> </span>install<span class="w"> </span>--no-save<span class="w"> </span>&lt;<span class="nb">local</span><span class="w"> </span>ueu-canvas<span class="w"> </span>repo&gt;/ueu-ueu-canvas-&lt;version&gt;.tgz
+rm<span class="w"> </span>-rf<span class="w"> </span>node_modules/.cache/webpack/default-development
+</code></pre></div></p>
+</li>
+<li>
+<p>Test</p>
+</li>
+<li>
+<p>After testing, restore the registry version and clear the cache again
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;<span class="nb">local</span><span class="w"> </span>lxd-tools<span class="w"> </span>repo&gt;
+npm<span class="w"> </span>install
+rm<span class="w"> </span>-rf<span class="w"> </span>node_modules/.cache/webpack/default-development
+</code></pre></div></p>
+</li>
+<li>
+<p><code>--no-save</code> leaves <code>package.json</code> and the lockfile untouched.</p>
+</li>
+<li>Clear the cache after each install, not just once. Webpack caches the previous build of <code>ueu-canvas</code>, so without the wipe you may test stale code.</li>
+<li>Re-run <code>npm run build &amp;&amp; npm pack</code> and repeat steps 2-3 after every change to <code>ueu-canvas</code>.</li>
+</ol>
 
 
 

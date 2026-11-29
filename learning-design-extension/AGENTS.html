@@ -268,7 +268,7 @@
   
   
     <li class="md-nav__item">
-      <a href="README.dist.html" class="md-nav__link">
+      <a href="index.html" class="md-nav__link">
         
   
   
@@ -296,7 +296,7 @@
   
   
     <li class="md-nav__item">
-      <a href="index.html" class="md-nav__link">
+      <a href="CONTRIBUTING.html" class="md-nav__link">
         
   
   
@@ -1741,11 +1741,11 @@ to work around an outdated <code>node_modules</code> installation.</p>
 <tbody>
 <tr>
 <td><code>npm run build</code></td>
-<td>Production build, minification and TypeScript checking; writes to sibling <code>dist/</code>.</td>
+<td>Production build, minification and TypeScript checking; writes to <code>dist/</code> inside the repository.</td>
 </tr>
 <tr>
 <td><code>npm run build:dev</code></td>
-<td>Development build in sibling <code>lxd-extension-build/</code>, with a separate local extension identity.</td>
+<td>Development build in <code>lxd-extension-build/</code> inside the repository, with a separate local extension identity.</td>
 </tr>
 <tr>
 <td><code>npm run watch</code></td>
@@ -1753,25 +1753,26 @@ to work around an outdated <code>node_modules</code> installation.</p>
 </tr>
 <tr>
 <td><code>npm run watch:dev</code></td>
-<td>Development watcher using the separate local build and identity.</td>
+<td>Development watcher writing to <code>lxd-extension-build/</code>, using the separate local identity.</td>
 </tr>
 </tbody>
 </table>
 <p>Output paths resolve against the repository directory, not the shell working directory.
-The sibling layout supports a separate build repository and the CI workspace layout. <code>BUILD_OUTPUT_DIR</code> can
-override the output path, but the separate local identity is selected only for
-the exact <code>lxd-extension-build/</code> override used by the dev scripts. Development builds transpile without
-type checking; run <code>npm run typecheck</code> separately. Generated artifacts are
-ignored; edit sources, not bundles. Version values in the generated manifest
-and update manifests come from <code>package.json</code>.</p>
+Both output folders are git-ignored and excluded from ESLint in <code>eslint.config.mjs</code>.
+<code>BUILD_OUTPUT_DIR</code> can override the output path, but the separate local identity is
+selected only for the exact <code>lxd-extension-build/</code> override used by the dev scripts.
+Development builds transpile without type checking; run <code>npm run typecheck</code>
+separately. Generated artifacts are ignored; edit sources, not bundles. Version
+values in the generated manifest and update manifests come from <code>package.json</code>.</p>
 <p>Load the relevant output folder as an unpacked extension. After rebuilding,
 reload that extension in the browser's extension manager and refresh existing
 Canvas tabs. If the browser shows an old version, check the loaded folder and
 its <code>manifest.json</code>; a successful build does not reload installed extensions.
-The default build does not update an in-repo <code>dist/</code> folder. Check for duplicate
-installations before changing the output path. Multiple source checkouts under
-one parent directory share the same default output, so use isolated parent
-directories or an explicit <code>BUILD_OUTPUT_DIR</code> when testing worktrees.</p>
+Older builds wrote to a sibling <code>../dist/</code>; if the browser still loads that folder,
+reload the extension from the in-repo output instead. Check for duplicate
+installations before changing the output path. Each checkout or worktree has its
+own output folders, so builds from different worktrees do not overwrite each
+other, but each must be loaded as its own unpacked extension.</p>
 <h2 id="validation">Validation</h2>
 <ul>
 <li><code>npm test -- --runInBand</code> runs Jest once with a single worker. For focused
@@ -1811,18 +1812,26 @@ Document user-facing changes under Unreleased in <code>CHANGELOG.md</code>.</p>
 <ul>
 <li><code>push-test.yaml</code>: tests, lint, and types on pushes.</li>
 <li><code>build-testing.yml</code>: PR/manual unsigned builds; artifacts come from
-  <code>dist</code> at the workspace root because Actions checks out the source into
-  <code>lxd-tools/</code> and webpack writes to its sibling <code>dist/</code>.</li>
+  <code>lxd-tools/dist</code> because Actions checks out the source into <code>lxd-tools/</code>
+  and webpack writes to <code>dist/</code> inside it.</li>
 <li><code>main-deploy.yml</code>: production signing, R2 uploads/pruning, build-repository
-  sync, tags, and release branches on eligible pushes/manual runs from main.</li>
+  sync, release branches, and GitHub Releases (tag, changelog notes, and
+  build assets) on eligible pushes/manual runs from main.</li>
 <li><code>version-check.yml</code>: requires a changed package version for applicable PRs
-  into main; Markdown/YAML-only and release-tools-only changes are excluded.</li>
+  into main, and that both version fields in <code>package-lock.json</code> match
+  <code>package.json</code>; Markdown/YAML-only and release-tools-only changes are excluded.</li>
 </ul>
+<p>Bump versions with <code>npm version &lt;version&gt;</code> (or <code>patch</code>/<code>minor</code>/<code>major</code>), never by
+hand-editing <code>package.json</code>: it updates <code>package.json</code> and both lockfile version
+fields (<code>version</code> and <code>packages[""].version</code>) together. The repo's <code>.npmrc</code> sets
+<code>git-tag-version=false</code>, so it makes no commit or tag; <code>main-deploy.yml</code> creates
+the <code>v</code>-prefixed release tag (e.g. <code>v3.3.1</code>) and GitHub Release. Keep tokens out of <code>.npmrc</code>.</p>
 <p>Keep build, packaging, artifact discovery, and distribution-copy paths aligned
 when changing output locations. Release tools have their own lockfile under
 <code>.github/release-tools/</code>. See <code>docs/BUILD_PROCESS.md</code> for deployment details and
-<code>docs/SYLLABUS_SYNC.md</code> for syllabus behavior. Some README publishing instructions
-describe the older manual process; verify them against the workflows.</p>
+<code>docs/SYLLABUS_SYNC.md</code> for syllabus behavior. <code>README.md</code> is the user-facing install
+guide (it is also copied into the built extension); developer setup and release steps
+are in <code>CONTRIBUTING.md</code>.</p>
 <p>Signing, publishing, deployment dispatch, and merging are separate actions from building or opening a PR. Keep private signing keys, tokens, <code>.env</code> files, and browser/session data out of commits and artifacts.</p>
 
 
