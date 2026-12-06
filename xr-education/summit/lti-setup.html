@@ -2083,6 +2083,11 @@ where <code>webhook/deploy_summit.sh</code> reads secrets from before it runs
 <td><code>https://canvas.test.instructure.com</code> or <code>https://canvas.beta.instructure.com</code>. The production default is <code>https://canvas.instructure.com</code>.</td>
 </tr>
 <tr>
+<td><code>LTI_CANVAS_NAME</code></td>
+<td>To label the instance connected by <code>LTI_CLIENT_ID</code></td>
+<td>Defaults to <code>Canvas</code>. Use the name people know, such as <code>Career Edge</code>.</td>
+</tr>
+<tr>
 <td><code>LTI_DEPLOYMENT_IDS</code></td>
 <td>To accept launches only from specific installs of <code>LTI_CLIENT_ID</code></td>
 <td>The deployment IDs shown when the app is installed, comma-separated. Empty accepts any install of the key.</td>
@@ -2153,6 +2158,21 @@ Assignment Selection and Link Selection.</p>
 </blockquote>
 <p>Create a developer key in each Canvas instance you want to connect. Use the
 same Summit configuration URL for all of them.</p>
+<p>For an existing developer key, set these Custom Fields. Replace any earlier
+<code>summit_canvas_sections</code> value.</p>
+<div class="highlight"><pre><span></span><code>summit_canvas_sections=$Canvas.course.sectionIds
+summit_canvas_section_names=$com.instructure.User.sectionNames
+summit_canvas_course_id=$Canvas.course.id
+summit_canvas_term_id=$Canvas.term.id
+summit_canvas_term_name=$Canvas.term.name
+summit_canvas_assignment_id=$Canvas.assignment.id
+</code></pre></div>
+<p>The Summit configuration includes these fields for new keys. Summit saves
+section memberships and the available Canvas course, term and assignment
+values when the attempt starts. A resume leaves those values as recorded.
+The <strong>Attempts CSV</strong> includes the IDs for joining to Canvas data. Missing
+values are blank, and missing memberships appear under <strong>Section unavailable</strong>
+in the dashboard. The key can keep its anonymous privacy setting.</p>
 <h2 id="5-add-the-client-id">5. Add the client id</h2>
 <ol>
 <li>Add <code>LTI_CLIENT_ID</code> to Infisical and redeploy.</li>
@@ -2188,7 +2208,10 @@ same Summit configuration URL for all of them.</p>
 <code>https://canvas.instructure.com</code> for production, including a dev course there.
 Use <code>https://canvas.test.instructure.com</code> or
 <code>https://canvas.beta.instructure.com</code> for the corresponding environments.
-Omit <code>issuer</code> for production. Set <code>deploymentIds</code> to an array of deployment IDs
+Omit <code>issuer</code> for production. Summit's reports distinguish instances by the
+issuer and developer-key client ID. Give each additional key a distinct
+<code>name</code> for the report. Multiple installs of the same key report together.
+Set <code>deploymentIds</code> to an array of deployment IDs
 to restrict installs for that key. An empty or omitted array accepts any
 install of the key. For self-hosted Canvas, set its <code>issuer</code>, <code>authLoginUrl</code>,
 <code>authTokenUrl</code>, and <code>jwksUrl</code>. Set <code>tokenAudience</code> if it differs from the token

@@ -1083,6 +1083,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="How a launch works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ce-and-ee-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CE and EE programs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#content-versions-and-canvas-attempts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content versions and Canvas attempts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ab-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A/B tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1090,6 +1129,17 @@
     <span class="md-ellipsis">
       
         What is stored, and where
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#academic-outcomes-and-canvas-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Academic outcomes and Canvas deployments
       
     </span>
   </a>
@@ -1799,6 +1849,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="How a launch works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ce-and-ee-programs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CE and EE programs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#content-versions-and-canvas-attempts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content versions and Canvas attempts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ab-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A/B tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1806,6 +1895,17 @@
     <span class="md-ellipsis">
       
         What is stored, and where
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#academic-outcomes-and-canvas-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Academic outcomes and Canvas deployments
       
     </span>
   </a>
@@ -1962,6 +2062,22 @@ an instance that doesn't set it.</p>
 <li><strong>Resume:</strong> each commit stores the whole CMI tree. The next launch hands it
   back with <code>cmi.entry</code> set to <code>resume</code> when the course exited with <code>suspend</code>,
   so Storyline's resume prompt works.</li>
+<li><strong>Saves that can't get through:</strong> the course keeps running when the network
+  drops or Summit restarts, so the player retries every save and activity batch
+  (15 s timeout, backoff up to 30 s) until Summit answers. After three failures
+  in a row the learner sees a notice to keep the page open. The newest unsent
+  save is also kept in the browser's local storage; if the page closes before
+  it gets through, the next launch sends it first and then resumes from it,
+  unless Summit already has it or a newer one. Saves carry a number that rises
+  within a launch (<code>?seq=</code>, from the browser clock), so one that arrives late
+  never overwrites a newer save from the same launch. Summit records which save
+  it holds (<code>cmi_state.last_launch_id</code> and <code>last_seq</code>). The device copy is sent
+  again if that is an older save from the same launch, or if it hasn't changed
+  since the copy's page loaded; numbers from different launches (and possibly
+  different device clocks) are never compared. A resend of the save already
+  stored isn't applied again but does send the grade again. Activity
+  batches carry an id, recorded in the same transaction as their rows, so a
+  resent batch is stored once and one cut off by a restart is stored in full.</li>
 <li><strong>xAPI courses:</strong> Summit is the course's record store (LRS). The player
   opens the course with <code>endpoint</code>, <code>auth</code>, <code>actor</code>, <code>registration</code> and
   <code>activity_id</code> in the query string, the way Storyline and Rise expect, and
@@ -1973,10 +2089,13 @@ an instance that doesn't set it.</p>
   score (0 to 100) to the assignment's line item. For new SCORM assignments, the picker defaults to keeping the first grade
   Canvas accepts for each attempt. Instructors can choose the highest grade,
   latest grade, or practice with no grade passback. Each option keeps saving
-  bookmarks, answers and time during review. Existing assignments without a
-  policy continue sending the latest grade. For xAPI,
+  bookmarks, answers and time during review. On a latest-grade assignment,
+  a revised score from a reopened, finished SCORM attempt is eligible for
+  immediate passback even if the course reports itself incomplete. Offline
+  revisions use the same manual-grade protection as other delayed grades.
+  Existing assignments without a policy continue sending the latest grade. For xAPI,
   Summit sends score changes as they arrive. A failure is shown on the attempt page and retried on the
-  next commit. Instructor test launches are never graded.</li>
+  next commit. If Canvas records a grade and its reply is lost, the retry can send the same score again. Instructor test launches are never graded.</li>
 <li><strong>Submission comment:</strong> each score goes with a short comment that Canvas
   shows on the submission and in SpeedGrader: the course title, the result
   and percent, questions right in the last quiz take, time in the course, and
@@ -1999,6 +2118,79 @@ Multiple assignments in the same course under the same Canvas registration
 appear once. The list does not query Canvas, so a newly published assignment
 may not appear until the first launch request, and removing one in Canvas does
 not automatically remove it from the list.</p>
+<h3 id="ce-and-ee-programs">CE and EE programs</h3>
+<p>The same e-Learning is often used in a CE (Career Edge) course and an EE
+(Enterprise Education) course. To report them apart, tag each Canvas course
+under <strong>Canvas course programs</strong> on the Manage page. Each e-Learning can also
+be tagged, on the Manage page or its own page.</p>
+<p>An attempt counts under the program of the Canvas course it was launched
+from. When that course is not tagged, or there is no Canvas course (demo
+attempts), it counts under the e-Learning's own program. The Overview and
+each e-Learning's page have a program filter (All, CE, EE, Not set) that
+applies to every count and chart on the page, and an e-Learning's page has a
+<strong>By Canvas course</strong> table with each course's learners, completion, pass rate
+and score. The CSV exports are not filtered.</p>
+<h3 id="content-versions-and-canvas-attempts">Content versions and Canvas attempts</h3>
+<p>To upload a revised ZIP, open the e-Learning and select <strong>Upload new
+version</strong>. Uploads on <strong>Manage</strong> always create a new e-Learning. Each upload
+is a numbered version (v1, v2, ...) with its own version ID and the
+e-Learning's shared content ID. Compose publishes are versions of their
+design in the same way. <strong>Manage</strong>, the Overview and the Canvas picker show
+each e-Learning once, at its live version; Overview cards count attempts on
+every version.</p>
+<p>The newest upload becomes the <strong>live</strong> version. Canvas assignments launch an
+e-Learning, not a version: a learner who has not started the assignment gets
+the live version, whichever version the assignment was created with. A
+learner who already started keeps the version they began, so their saved
+progress and sent grade stay valid.</p>
+<p>The <strong>Versions</strong> tab of an e-Learning lists every version with its upload,
+fingerprint and attempts, and a history of uploads and switches. Select
+<strong>Roll back to this</strong> (or <strong>Make live</strong> for a newer version) to make another
+version live. Nothing is deleted, so you can switch back at any time. Each
+switch is recorded in the access log. An e-Learning's page shows one
+version's analytics; open another version from the Versions tab to see its
+own.</p>
+<p>Archiving and the program tag apply to every version of an e-Learning, and a
+new version keeps the program tag. A running A/B test keeps launching the
+packages it names until it ends, even after a new version goes live.</p>
+<p>Use <strong>Attempts CSV</strong> to compare results across courses or terms. It contains
+one row per learner or demo attempt, with the content ID, package version ID,
+and available Canvas placement and section fields. Match the content ID to
+follow a revision history, or match the SHA-256 fingerprint to verify that two
+uploads contained identical file paths and bytes. Existing packages keep their
+IDs and may have no fingerprint. Historical attempts and Canvas installations
+without the custom fields may have blanks for Canvas IDs. The export covers
+recorded attempts, so it has no rows for learners who never launched.</p>
+<h3 id="ab-tests">A/B tests</h3>
+<p>An A/B test tries a second e-Learning (B) in place of one already placed in
+Canvas (A), in a set number of Canvas courses. Start one on the <strong>A/B tests</strong>
+tab: choose A, B and how many courses get B. Summit picks that many courses
+at random from those it has seen launch A. Courses that launch A for the
+first time later fill any B slots still open, then get A. Nothing changes in
+Canvas: the assignment still names A, and Summit plays B at launch.</p>
+<ul>
+<li>Whole courses are split, so classmates see the same e-Learning.</li>
+<li>A learner keeps the e-Learning of their first attempt. Moving a course to
+  the other arm, or ending the test, changes only what new learners get.
+  Learners who started A before the test began stay on A and are left out of
+  the comparison.</li>
+<li>Changing the course count moves courses at random. When it drops courses
+  from B, it drops the ones with the fewest learners first. Moving a course
+  by hand pins it; the course count never moves pinned courses.</li>
+<li>Each e-Learning can have one running test. Ending a test keeps its results.</li>
+</ul>
+<p>The test's page compares learners, completion, pass rate, score and time for
+each arm, counting learner attempts under the e-Learning they actually
+launched. The course list stays in the same order when you change an arm.
+If learner activity comes in while you're viewing a running test, select
+<strong>Refresh</strong> in the activity banner to update the results.</p>
+<p>Use <strong>Attempts CSV</strong> on the test page to export learner attempts from both
+arms together. The e-Learning's own attempts export includes the test name
+and arm for each attempt recorded in a test. Each e-Learning page links to
+its tests, and Canvas assignments show which e-Learning new learners get
+during a running test.</p>
+<p>With only a few courses per arm, a difference can come from the courses
+rather than the e-Learning.</p>
 <h2 id="what-is-stored-and-where">What is stored, and where</h2>
 <p>Everything lives in the learning database, not Summit's analytics database.
 It is not in the <code>summit-backup</code> dumps or in Summit's data export.</p>
@@ -2017,6 +2209,10 @@ It is not in the <code>summit-backup</code> dumps or in Summit's data export.</p
 <tr>
 <td><code>placements</code></td>
 <td>Canvas assignment or link, course title, line item</td>
+</tr>
+<tr>
+<td><code>course_programs</code></td>
+<td>CE or EE tag per Canvas course (issuer, Canvas key, course ID)</td>
 </tr>
 <tr>
 <td><code>learners</code></td>
@@ -2041,6 +2237,10 @@ It is not in the <code>summit-backup</code> dumps or in Summit's data export.</p
 <tr>
 <td><code>runtime_calls</code></td>
 <td>Every <code>SetValue</code>, <code>Commit</code>, <code>Initialize</code>, <code>Terminate</code> with a browser timestamp (a Timescale hypertable)</td>
+</tr>
+<tr>
+<td><code>trace_batches</code></td>
+<td>Ids of activity batches already stored, so a batch the player resends is skipped</td>
 </tr>
 <tr>
 <td><code>xapi_statements</code>, <code>xapi_documents</code></td>
@@ -2068,6 +2268,34 @@ pseudonym. Typed free-text answers (<code>fill-in</code>, <code>long-fill-in</co
 pseudonym key can link them back to a student. Treat the learning database,
 its backups and the three keys accordingly, and check retention and access
 with the registrar before real students use it.</p>
+<h2 id="academic-outcomes-and-canvas-deployments">Academic outcomes and Canvas deployments</h2>
+<p>In <strong>Learning → e-Learnings</strong>, open a package to see outcomes across its versions.
+Course shells, academic sessions (terms), and enrollment sections populate
+automatically from Canvas launches—no manual mapping is required. When courses
+have not been grouped into catalog courses yet, the drilldown starts at Canvas
+course shells; once mapped to catalog courses, it starts at catalog courses.
+Select a course, term, enrollment section, and learner to reach an attempt and
+its events. <strong>Browse by</strong> lets you jump to any level. A learner who belongs to
+two enrollment sections counts once in the course total.</p>
+<p>The initial report shows <strong>Learner activity</strong>: all learner attempts across
+Canvas courses, excluding instructor previews and shells explicitly marked as
+DEV, Blueprint, or test. Use the <strong>Activity</strong> filter to narrow to verified live
+shells, unverified shells, development and test activity, or all activity. The
+version and program filters apply within the selected cohort. The pass rate uses
+attempts with a reported pass or fail. Completion uses all attempts in the
+cohort.</p>
+<p>In <strong>Learning → Canvas → Deployment hierarchy</strong>, managers can optionally map a
+DEV master, a term’s Blueprint, and each associated live shell using their LTI
+context IDs and Canvas registration when they want catalog-level rollups or
+DEV/Blueprint lineage. Enter the catalog course, stage, division, and evidence
+for each mapping. Create the parent before entering its context ID on a child.
+Use the conflict status when sources disagree. The hierarchy includes mapped
+shells before anyone launches a package. Enrollment sections appear when
+Canvas supplies memberships on a launch.</p>
+<p>An attempt’s <strong>Academic context</strong> shows its recorded course, term, sections,
+assignment, and package version alongside the current administrative mapping.
+Mapping edits are audited. Canvas grade delivery continues to use the attempt’s
+original assignment placement.</p>
 <h2 id="what-the-analytics-show">What the analytics show</h2>
 <p>The page watcher in the player sees the course page directly (it is served
 from Summit's own origin): which Storyline slide is showing, what the learner
@@ -2090,13 +2318,28 @@ page, only their length.</p>
 <ul>
 <li><strong>Overview:</strong> learners, attempts, answers, slide views, clicks, median time,
   30 days of activity, and a card per course.</li>
-<li><strong>Course page:</strong> completion and pass rates; a slide funnel (how many
-  attempts reached each slide, median and average time, where unfinished
-  attempts stopped); a card per question with the share of each answer,
-  correct rate, right-first-try rate and median time to answer; a click map
-  per slide and the most clicked objects; each learner's progress, answers
-  and quiz takes. CSV
-  exports of every event and every answer.</li>
+<li><strong>Course page:</strong> the overview shows completion, time, scores, and answer
+  accuracy. Switch the daily chart between learners, interactions, and answers
+  over 7, 30, or 90 days. Use <strong>Attempts</strong> to open individual timelines,
+  <strong>Slides</strong> to search and sort slide metrics, and <strong>Questions</strong>, <strong>Clicks</strong>,
+  or <strong>Canvas courses</strong> to inspect those datasets. Download events or answers
+  as CSV from the course header.</li>
+<li><strong>Canvas courses:</strong> select a course to see section-level completion, pass
+  rates, scores, and time, then select a section to filter the outcomes report.
+  Select <strong>Graduate</strong>, <strong>Undergraduate</strong>, or <strong>Unassigned</strong> to filter this
+  report by the academic level tagged on each live Canvas course. Assign
+  levels under <strong>Learning → Manage → Canvas course reporting tags</strong>. A
+  course copied from a blueprint has its own reporting tag. Attempts without
+  a tagged course appear under <strong>Unassigned</strong>.
+  <strong>Missed questions</strong> ranks incorrect answers and shows the number of distinct
+  package attempts with a graded answer for each question. With <strong>All instances</strong>
+  and no course selected, compare miss rates across the Canvas instances that
+  launched the e-Learning. Select an instance to filter its courses and outcomes.
+  Attempts outside Canvas contribute to the overall totals.
+  <strong>Retry trends</strong> shows daily package retries and observed quiz retakes over the
+  last 30 days. Set CE/EE program tags under <strong>Learning → Manage → Canvas course
+  reporting tags</strong>. Section totals can overlap for learners enrolled in multiple
+  sections. Attempts without section information retain their course attribution.</li>
 <li><strong>Attempt page:</strong> time on each slide, each quiz take (right first try,
   wrong submits, result), every submit next to the correct answer with its
   try and take, the click map, the full timeline, and the raw SCORM calls or xAPI
@@ -2182,7 +2425,7 @@ each question records.</p>
 and quiz results are kept in <code>cmi.suspend_data</code> (or the xAPI State API).</p>
 <p>Every package is a manifest, one self-contained <code>index.html</code> with its player
 inline, and the uploaded media it uses, so it runs in any LMS. <strong>Download
-.zip</strong> gives you that file; <strong>Add to eLearnings</strong> adds it to Manage eLearnings as a new package,
+.zip</strong> gives you that file; <strong>Add to e-Learnings</strong> adds it to Manage e-Learnings as a new package,
 through the same checks as an upload, ready to place in Canvas. Each add is a
 new package, so attempts on an earlier version keep their own questions.
 Drafts live in the <code>course_designs</code> table of the learning database; a save
@@ -2291,6 +2534,11 @@ secure exams.</p>
 <td>Token lifetimes, 2 hours and 12 hours.</td>
 </tr>
 <tr>
+<td><code>LEARNING_CANVAS_START_PROGRESS</code></td>
+<td>no</td>
+<td>Set to <code>1</code> to offer scoreless Started reporting. Refresh the Canvas developer key with the result-read scope, then opt in on individual assignments. New learner attempts send Started/NotReady only after confirming that Canvas has no existing result. The proficiency threshold and final grade policy stay independent of this progress signal.</td>
+</tr>
+<tr>
 <td><code>LEARNING_CAPTURE_FREE_TEXT</code></td>
 <td>no</td>
 <td><code>1</code> keeps typed answers.</td>
@@ -2303,7 +2551,7 @@ secure exams.</p>
 <tr>
 <td><code>LEARNING_DEMO_MODE</code></td>
 <td>no</td>
-<td><code>1</code> turns on <strong>Try an eLearning</strong>: play any course as a made-up demo learner without Canvas. For local demos only.</td>
+<td><code>1</code> turns on <strong>Try an e-Learning</strong>: play any course as a made-up demo learner without Canvas. For local demos only.</td>
 </tr>
 </tbody>
 </table>
@@ -2415,7 +2663,7 @@ with its own two databases. Put course zips in
 <div class="highlight"><pre><span></span><code>tools/learning-demo/run.sh
 </code></pre></div>
 <p>It prints the address (<a href="http://localhost:3300/summit/dashboard/learning">http://localhost:3300/summit/dashboard/learning</a>)
-and a generated admin password. <strong>Try an eLearning</strong> plays a course as demo
+and a generated admin password. <strong>Try an e-Learning</strong> plays a course as demo
 learner A, B or C, with what Summit records shown live beside it. See
 <code>tools/learning-demo/README.md</code>, including sharing it on your tailnet with
 <code>tailscale serve</code>.</p>
@@ -2431,15 +2679,9 @@ docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </sp
 psql<span class="w"> </span>postgres://summit:summit@localhost:5432/summit<span class="w"> </span>-c<span class="w"> </span><span class="s2">"CREATE DATABASE summit_main_e2e"</span><span class="w"> </span>-c<span class="w"> </span><span class="s2">"CREATE DATABASE summit_learning_e2e"</span>
 
 <span class="nb">cd</span><span class="w"> </span>dashboard<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>ci<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build
-<span class="nv">DATABASE_URL</span><span class="o">=</span>postgres://summit:summit@localhost:5432/summit_main_e2e<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>migrate
-<span class="nv">LEARNING_DATABASE_URL</span><span class="o">=</span>postgres://summit:summit@localhost:5432/summit_learning_e2e<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>migrate:learning
-
-<span class="nb">cd</span><span class="w"> </span>../tools/learning-e2e<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>install
-npx<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium<span class="w">   </span><span class="c1"># on macOS; Linux uses the bundled build</span>
-npm<span class="w"> </span>run<span class="w"> </span>setup<span class="w">             </span><span class="c1"># throwaway keys and server env</span>
-npm<span class="w"> </span>run<span class="w"> </span>canvas<span class="w"> </span><span class="p">&amp;</span><span class="w">          </span><span class="c1"># fake Canvas on :3199</span>
-npm<span class="w"> </span>run<span class="w"> </span>server<span class="w"> </span><span class="p">&amp;</span><span class="w">          </span><span class="c1"># Summit on :3100</span>
-npm<span class="w"> </span><span class="nb">test</span>
+<span class="nb">cd</span><span class="w"> </span>../tools/learning-e2e<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>ci
+npx<span class="w"> </span>playwright<span class="w"> </span>install<span class="w"> </span>chromium
+<span class="nv">E2E_DB_URL</span><span class="o">=</span>postgres://summit:summit@localhost:5432<span class="w"> </span>bash<span class="w"> </span>run.sh
 </code></pre></div>
 <h2 id="limits-and-open-questions">Limits and open questions</h2>
 <ul>
@@ -2466,9 +2708,9 @@ npm<span class="w"> </span><span class="nb">test</span>
 <li><strong>Not yet tried against a real Canvas.</strong> The flow follows Canvas's LTI 1.3
   documentation and passes the local run above, but the first real launch is
   where surprises show up. The Canvas tab's launch log is there to catch them.</li>
-<li><strong>Analytics are per course package, not per Canvas course.</strong> If the same
-  package is placed in a dev course and a real one, their learners are counted
-  together. The Canvas tab shows each assignment's own counts.</li>
+<li><strong>Canvas section membership is captured on new attempts.</strong> Canvas must send
+  the section custom field from the developer key. Existing attempts and
+  launches without memberships remain in the <strong>Section unavailable</strong> row.</li>
 </ul>
 
 
