@@ -1056,6 +1056,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xr-education/summit/mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask an AI agent about Summit data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1637,6 +1665,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#validation-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#setup-and-builds" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1718,17 +1757,36 @@ Canvas pages, with separate extension popup and search pages.</p>
 <li><code>src/publish/</code> handles Blueprint publishing, migrations, profile content, and
   course validations/fixes. Validation contracts and registration live under
   <code>src/publish/fixesAndUpdates/validations/</code>; follow the active registry rather
-  than assuming every validation file is enabled.</li>
+  than assuming every validation file is enabled. <code>validations/index.ts</code> is the
+  active registry, and each category folder's <code>index</code> is a registry too.
+  <code>courseSpecific/index.ts</code> has its validations switched off, and
+  <code>references/index.ts</code> is intentionally empty. See "Validation layout" below.</li>
 <li><code>src/reporting/</code> and <code>src/admin/</code> contain reporting and administrative UI.</li>
-<li><code>src/canvas-redux/</code> contains shared Redux slices. Other features use their own
-  state; follow the affected feature's existing pattern.</li>
+<li>State management is per feature (for example, <code>src/reporting/</code> has its own Redux
+  store); follow the affected feature's existing pattern.</li>
 <li><code>@ueu/ueu-canvas</code> supplies Canvas API models and request utilities. It is an npm
   dependency, not source maintained in this repository. Check its installed
   declarations before assuming an export exists. <code>src/canvasInstances.ts</code>
   defines configurable Canvas origins/accounts.</li>
 </ul>
+<h2 id="validation-layout">Validation layout</h2>
+<p>Each validation category folder under <code>src/publish/fixesAndUpdates/validations/</code>
+(for example <code>courseContent/</code> and <code>assignments/</code>) follows one pattern:</p>
+<ul>
+<li>Each validation lives in its own file, named for the validation
+  (<code>assignmentRubricPointsValidation.ts</code>), next to the registry. It exports
+  the validation object and any helpers its tests need. It does not
+  <code>export default</code> a list.</li>
+<li>The folder's <code>index.ts(x)</code> is a registry only: it imports validations and
+  default-exports the array of them. It holds no validation logic.</li>
+<li>Tests go in the folder's <code>__tests__/</code> directory and import the validation
+  file directly (<code>../assignmentRubricPointsValidation</code>), not the registry.</li>
+<li><code>validations/index.ts</code> spreads each category registry into the single list
+  the extension runs. A validation is active only if it is reachable from there.</li>
+</ul>
 <h2 id="setup-and-builds">Setup and builds</h2>
-<p>Use npm and the committed <code>package-lock.json</code>; CI uses Node.js 24. Run <code>npm ci</code>
+<p>Use npm and the committed <code>package-lock.json</code>; CI uses Node.js 24. The toolchain
+(ESLint 10, jsdom 27) needs Node.js 20.19+, 22.13+, or 24+. Run <code>npm ci</code>
 after switching to a branch with different dependencies. Do not change source
 to work around an outdated <code>node_modules</code> installation.</p>
 <table>
@@ -1745,7 +1803,7 @@ to work around an outdated <code>node_modules</code> installation.</p>
 </tr>
 <tr>
 <td><code>npm run build:dev</code></td>
-<td>Development build in <code>lxd-extension-build/</code> inside the repository, with a separate local extension identity.</td>
+<td>Development build in <code>dist-dev/</code> inside the repository, with a separate local extension identity.</td>
 </tr>
 <tr>
 <td><code>npm run watch</code></td>
@@ -1753,14 +1811,14 @@ to work around an outdated <code>node_modules</code> installation.</p>
 </tr>
 <tr>
 <td><code>npm run watch:dev</code></td>
-<td>Development watcher writing to <code>lxd-extension-build/</code>, using the separate local identity.</td>
+<td>Development watcher writing to <code>dist-dev/</code>, using the separate local identity.</td>
 </tr>
 </tbody>
 </table>
 <p>Output paths resolve against the repository directory, not the shell working directory.
 Both output folders are git-ignored and excluded from ESLint in <code>eslint.config.mjs</code>.
 <code>BUILD_OUTPUT_DIR</code> can override the output path, but the separate local identity is
-selected only for the exact <code>lxd-extension-build/</code> override used by the dev scripts.
+selected only for the exact <code>dist-dev/</code> override used by the dev scripts.
 Development builds transpile without type checking; run <code>npm run typecheck</code>
 separately. Generated artifacts are ignored; edit sources, not bundles. Version
 values in the generated manifest and update manifests come from <code>package.json</code>.</p>
@@ -1779,13 +1837,31 @@ other, but each must be loaded as its own unpacked extension.</p>
   checks, use <code>npm test -- --runInBand --runTestsByPath &lt;test-file&gt;</code>.</li>
 <li><code>npm run typecheck</code> runs TypeScript without emitting files.</li>
 <li><code>npm run lint</code> runs the flat ESLint configuration in <code>eslint.config.mjs</code>.</li>
+<li><code>npm run knip</code> runs Knip, which reports unused files, exports, and
+  dependencies. Its configuration is <code>knip.json</code>.</li>
 <li><code>npm run build</code> verifies the production bundles and manifest transforms.</li>
 </ul>
-<p>CI runs tests, lint, and type checking on pushes; the PR build workflow also
+<p><code>lint</code> and <code>typecheck</code> print a short "passed" message on success, so a clean run
+is unambiguous. <code>knip</code> prints nothing when it finds nothing.</p>
+<p>CI runs tests, lint, type checking, and Knip on pushes; the PR build workflow also
 builds and uploads an unsigned extension. Run checks appropriate to code changes
 and report actual failures, including existing failures, rather than claiming a
 successful build proves tests pass. Documentation-only changes need link/path
 review, not new implementation tests.</p>
+<p>When Knip reports something that is intentional, record that rather than
+deleting it. <code>knip.json</code> lists extra entry points under <code>entry</code> (including
+<code>src/index.ts</code>, which is kept deliberately even though nothing imports it, and the
+validation registries), files kept on purpose under <code>ignoreFiles</code>, and
+dependencies it cannot see being used under <code>ignoreDependencies</code> (for example,
+<code>assert</code>, which Knip reads as the Node built-in while webpack bundles the npm
+package of the same name). Note that setting
+<code>entry</code> replaces Knip's default entry patterns, so keep <code>src/index.ts</code> listed. An
+export kept on purpose is tagged <code>/** @lintignore */</code>. A leading underscore on a
+variable silences ESLint but does not make unused code intentional.</p>
+<p>Property-based tests (fast-check, such as <code>syncSyllabus.property.test.ts</code>) run
+100 cases per property by default. Set <code>FC_NUM_RUNS</code> for a deeper pass after
+changing the code they cover, for example
+<code>FC_NUM_RUNS=500 npm test -- --runInBand --runTestsByPath &lt;test-file&gt;</code>.</p>
 <p>Jest uses jsdom, ts-jest, aliases from <code>tsconfig.json</code>, shared fixtures under
 <code>src/__mocks__/</code>, and a browser API mock in <code>src/__mocks__/runtime.ts</code>.
 Tests generally sit beside the feature or in its <code>__tests__/</code> directory.
@@ -1807,10 +1883,16 @@ content scripts, and service-worker contexts distinct.</p>
 <h2 id="changes-and-releases">Changes and releases</h2>
 <p>Work on a feature/fix branch, preferably in a separate worktree when the main
 checkout needs to stay unchanged. Preserve unrelated user files and changes.
-Document user-facing changes under Unreleased in <code>CHANGELOG.md</code>.</p>
+Record changes in the <code>[Unreleased]</code> section of <code>CHANGELOG.md</code>. A <code>release/x.y.z</code>
+branch holds the work done after <code>vx.y.z</code> shipped, up to the next release, so
+everything you change on it belongs under <code>[Unreleased]</code>, not in a version
+section that has already been released. Past version sections are history; leave
+them alone. User-facing changes go under Added/Changed/Fixed, and build, tooling,
+and cleanup work goes under Internal. Write entries in plain, friendly language
+that says what changed for the reader.</p>
 <p>Use <code>.github/workflows/</code> as the authority for current automation:</p>
 <ul>
-<li><code>push-test.yaml</code>: tests, lint, and types on pushes.</li>
+<li><code>push-test.yaml</code>: tests, lint, types, and Knip on pushes.</li>
 <li><code>build-testing.yml</code>: PR/manual unsigned builds; artifacts come from
   <code>lxd-tools/dist</code> because Actions checks out the source into <code>lxd-tools/</code>
   and webpack writes to <code>dist/</code> inside it.</li>
@@ -1826,6 +1908,10 @@ hand-editing <code>package.json</code>: it updates <code>package.json</code> and
 fields (<code>version</code> and <code>packages[""].version</code>) together. The repo's <code>.npmrc</code> sets
 <code>git-tag-version=false</code>, so it makes no commit or tag; <code>main-deploy.yml</code> creates
 the <code>v</code>-prefixed release tag (e.g. <code>v3.3.1</code>) and GitHub Release. Keep tokens out of <code>.npmrc</code>.</p>
+<p>Do not remind the user about version bumps, changelog entries, or other release
+housekeeping in routine task summaries. The developer already knows the release
+process. Mention it only when they ask, or when a change would actually fail
+<code>version-check.yml</code> and they are about to open or merge a PR.</p>
 <p>Keep build, packaging, artifact discovery, and distribution-copy paths aligned
 when changing output locations. Release tools have their own lockfile under
 <code>.github/release-tools/</code>. See <code>docs/BUILD_PROCESS.md</code> for deployment details and

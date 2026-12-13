@@ -14,7 +14,7 @@
         <link rel="prev" href="scorm-lti.html">
       
       
-        <link rel="next" href="../trailhead/index.html">
+        <link rel="next" href="mcp.html">
       
       
         
@@ -1238,6 +1238,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask an AI agent about Summit data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2234,13 +2262,27 @@ in the sub-account that holds the dev course.</p>
    learning</strong>. Summit's course picker opens. Choose the course, select <strong>Add
    to Canvas</strong>, then <strong>Select</strong>. Set the points and <strong>Save &amp; Publish</strong>.</li>
 </ol>
-<p>Summit’s course picker offers a <strong>Canvas grading</strong> setting for each assignment.
-<strong>Numeric score</strong> is the default. Choose <strong>Pass/fail</strong> to send full credit for
-an explicit pass and zero for an explicit fail, even when the package reports
-a separate quiz score. An attempt without a pass/fail outcome stays ungraded.
-In Canvas, set <strong>Display Grade as</strong> to <strong>Complete/Incomplete</strong> and use a
-positive points value. Summit still records the original score for analytics.</p>
-<p>For SCORM packages, choose how Canvas grades each attempt. <strong>Keep the first
+<p>Summit's course picker asks <strong>When should Summit send a grade?</strong></p>
+<ul>
+<li><strong>When the learner finishes the e-Learning</strong> (the default) sends the
+  e-Learning's score, or full credit when it finishes without one. Use it for
+  e-Learnings that only let passing learners reach the end, such as one that
+  reports completion from a final button and never sends a score.</li>
+<li><strong>When the e-Learning reports pass or fail</strong> sends full credit for an
+  explicit pass and zero for an explicit fail, even when the package reports
+  a separate quiz score. An attempt without a pass or fail stays ungraded.</li>
+<li><strong>When the learner's score reaches a passing percentage</strong> compares the
+  score with a percentage you enter. <strong>Send the pass</strong> sets when: at the end,
+  as soon as the saved score qualifies, or as soon as the learner's quiz
+  answers qualify. The quiz answers option needs a Storyline e-Learning with
+  exactly one quiz; a quiz with a separate retake copy counts as two.</li>
+</ul>
+<p>Choosing again replaces the earlier choice the next time the assignment is
+launched. In Canvas, set <strong>Display Grade as</strong> to <strong>Complete/Incomplete</strong> and
+use a positive points value to show a pass or fail. Summit still records the
+original score for analytics.</p>
+<p>Under <strong>More options</strong>, <strong>When the learner goes through it again</strong> sets how
+Canvas grades each SCORM attempt. <strong>Keep the first
 grade sent</strong> freezes the result once Canvas accepts it. <strong>Keep the highest
 grade sent</strong> allows improvements, and <strong>Use the latest grade</strong> allows scores
 to rise or fall. <strong>Practice only</strong> saves work without sending grades. Existing

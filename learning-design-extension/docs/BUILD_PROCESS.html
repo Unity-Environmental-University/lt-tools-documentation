@@ -1403,6 +1403,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../xr-education/summit/mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask an AI agent about Summit data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2355,7 +2383,7 @@
 <ol>
 <li><strong>Repository Checkout &amp; Setup</strong> — Clones the lxd-tools repository, sets up Node.js 24 and installs dependencies from the lockfile with <code>npm ci</code>. The packaging tools (<code>crx3</code>, <code>web-ext</code>) are installed at pinned versions from <code>.github/release-tools/</code> (see <a href="#updating-the-release-tools">Updating the release tools</a>). </li>
 <li><strong>Version Validation</strong> — Reads the version from <code>package.json</code> and verifies it hasn't been deployed before. A version counts as deployed once its GitHub Release (<code>v{VERSION}</code>) exists; the legacy unprefixed git tag <code>{VERSION}</code> used by older deploys is also checked. If a duplicate version is detected, the entire build fails with a clear error message to prevent accidental re-deployment. A bare <code>v{VERSION}</code> tag without a release does not block a re-run.</li>
-<li><strong>Extension Compilation</strong> — Runs <code>npm run build</code> to compile the extension source code into <code>dist/</code> inside the source repository. Since Actions checks out the source into <code>lxd-tools/</code>, the workspace-relative artifact path is <code>lxd-tools/dist/</code>. Local development builds use repo-local <code>lxd-extension-build/</code> with a separate extension identity.</li>
+<li><strong>Extension Compilation</strong> — Runs <code>npm run build</code> to compile the extension source code into <code>dist/</code> inside the source repository. Since Actions checks out the source into <code>lxd-tools/</code>, the workspace-relative artifact path is <code>lxd-tools/dist/</code>. Local development builds use repo-local <code>dist-dev/</code> with a separate extension identity.</li>
 <li><strong>Platform-Specific Signing</strong> — The compiled extension is signed for both platforms:</li>
 <li><strong>Chrome</strong>: Uses the crx3 tool with the private key to produce <code>lxd-extension-{VERSION}.crx</code></li>
 <li>

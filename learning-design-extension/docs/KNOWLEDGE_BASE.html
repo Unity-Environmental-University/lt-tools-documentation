@@ -463,6 +463,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#finding-unused-code-knip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding unused code (Knip)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#link-checking" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1259,6 +1270,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../xr-education/summit/mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask an AI agent about Summit data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1874,6 +1913,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#finding-unused-code-knip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding unused code (Knip)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#link-checking" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2011,8 +2061,20 @@
 <h3 id="asyncawait">Async/Await</h3>
 <p>For the sake of code that runs asynchronously, await is used predominantly over .then()</p>
 <h3 id="intentionally-unused-variables">Intentionally unused variables</h3>
-<p>The code was getting a lot of unused variable warnings that were false flags as those variables were being used outside of the file. Anywhere that happens, the variable now has a leading underscore to indicate that it is intentionally unused.</p>
+<p>ESLint's unused-variable rule is set to ignore names that start with an underscore, so a leading underscore marks a variable or parameter as intentionally unused (for example, a callback argument you have to accept but don't read).</p>
+<p>The underscore only silences the warning. It does not make the code worth keeping. If the value is computed for no reason, as with a query whose result is never read, delete it instead of renaming it. A past cleanup found two unused <code>tabs.query</code> calls in the background script that were hidden this way.</p>
+<h3 id="finding-unused-code-knip">Finding unused code (Knip)</h3>
+<p><a href="https://knip.dev">Knip</a> reports files, exports, and dependencies that nothing uses. Run it with <code>npm run knip</code>. It also runs in CI on every push, and its configuration is <code>knip.json</code> at the repository root.</p>
+<p>When Knip reports something, there are four outcomes:</p>
+<ul>
+<li><strong>Dead code:</strong> delete it. If an export is only used inside its own file, remove the <code>export</code> instead.</li>
+<li><strong>Intentional leftovers:</strong> keep them, and record that. Tag an export with <code>/** @lintignore */</code>. Add a whole file to <code>ignoreFiles</code> if it is kept on purpose (for example, a validation that is switched off for now). Both are configured in <code>knip.json</code>.</li>
+<li><strong>A real entry point Knip can't see:</strong> add it under <code>entry</code>. Setting <code>entry</code> <strong>replaces</strong> Knip's defaults, so <code>src/index.ts</code> is listed explicitly; keep it there.</li>
+<li><strong>A dependency that looks unused but isn't:</strong> check how it is used before removing it. Webpack config, Jest config and type packages are common causes.</li>
+</ul>
+<p>A useful extra check is <code>npx knip --production</code>. It ignores tests, so it also lists exports that only tests use. Those are usually exported just so tests can reach them, but some are code with no production caller at all.</p>
 <h3 id="link-checking">Link checking</h3>
+<p>For a proposed check in the Make BP workflow and the results of a local Canvas copy rehearsal, see <a href="DEV_BP_COPY_REVIEW.html">Reviewing links after a DEV course is copied to a blueprint</a>.</p>
 <p><strong>Find a link in Canvas HTML</strong></p>
 <p>Parse the syllabus or discussion body with <a href="../src/utils/html.ts"><code>parseHtmlInert</code></a>.
 Select anchors with <code>a[href]</code> and compare each anchor's <code>getAttribute("href")</code>
@@ -2023,7 +2085,7 @@ has a different attribute value.</p>
 <h2 id="github-actions">GitHub Actions</h2>
 <p>There are currently four active GitHub Action Workflows:</p>
 <h3 id="push-test">Push Test</h3>
-<p>On every commit, this action runs runs test coverage, linting and typechecking on the code to ensure that changes haven't caused any errors.</p>
+<p>On every commit, this action runs the tests, ESLint, TypeScript type checking and Knip (unused files, exports and dependencies) to ensure that changes haven't caused any errors.</p>
 <h3 id="build-testing">Build Testing</h3>
 <p>On every pull request, this workflow will lint, typecheck and test the code and then create a build artifact that it will comment in the pull request, this makes it easier for a user to pull the built extension and test.</p>
 <h3 id="version-check">Version Check</h3>
@@ -2033,7 +2095,7 @@ has a different attribute value.</p>
 <h2 id="tipstricks">Tips/Tricks</h2>
 <ul>
 <li><code>npm run build</code> writes the production extension to <code>dist/</code> inside this repository. Load that folder as an unpacked extension, then reload the extension and existing Canvas tabs after rebuilding.</li>
-<li><code>npm run build:dev</code> writes to <code>lxd-extension-build/</code> inside this repository with a separate local extension identity, so it can coexist with the released extension. <code>npm run watch:dev</code> rebuilds the same folder on changes.</li>
+<li><code>npm run build:dev</code> writes to <code>dist-dev/</code> inside this repository with a separate local extension identity, so it can coexist with the released extension. <code>npm run watch:dev</code> rebuilds the same folder on changes.</li>
 <li>A Canvas test environment exists at https://unity.test.instructure.com/.</li>
 <li>I find myself using a test course in the live Canvas more often, which allows me to reset and pull any course in.</li>
 </ul>

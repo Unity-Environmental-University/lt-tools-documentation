@@ -485,6 +485,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#3-run-tests-and-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Run Tests and Checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#4-build-locally-and-test-manually" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1281,6 +1292,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xr-education/summit/mcp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask an AI agent about Summit data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1974,6 +2013,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#3-run-tests-and-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Run Tests and Checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#4-build-locally-and-test-manually" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2047,7 +2097,7 @@
 <p>Production builds (<code>npm run build</code>) are written to <code>dist/</code> inside this repository.
 Load that folder as an unpacked extension, then reload the extension and refresh
 Canvas tabs after rebuilding. <code>npm run build:dev</code> and <code>npm run watch:dev</code> use
-repo-local <code>lxd-extension-build/</code> with a separate local extension identity.
+repo-local <code>dist-dev/</code> with a separate local extension identity.
 Older builds used <code>../dist/</code>; check the loaded directory if an old version persists.</p>
 <p>Current automated release behavior is documented in <a href="docs/BUILD_PROCESS.html">docs/BUILD_PROCESS.md</a>.</p>
 <h2 id="getting-started">Getting Started</h2>
@@ -2055,7 +2105,7 @@ Older builds used <code>../dist/</code>; check the loaded directory if an old ve
 <h3 id="prerequisites">Prerequisites</h3>
 <ul>
 <li><a href="https://git-scm.com/install/"><strong>Git:</strong></a> Ensure you have Git installed and configured.</li>
-<li><strong><a href="https://nodejs.org/en/download">Node.js</a> &amp; <a href="https://docs.npmjs.com/downloading-and-installing-node-js-and-npm">npm</a>:</strong> Verify that your Node.js and npm installations are up-to-date.</li>
+<li><strong><a href="https://nodejs.org/en/download">Node.js</a> &amp; <a href="https://docs.npmjs.com/downloading-and-installing-node-js-and-npm">npm</a>:</strong> Use Node.js 20.19 or newer, 22.13 or newer, or 24 or newer (CI uses 24), and keep npm up to date.</li>
 <li><strong>Existing Tools:</strong></li>
 <li><a href="https://github.com/Unity-Environmental-University/lxd-tools"><strong>lxd-tools</strong></a> repository</li>
 <li><a href="https://desktop.github.com/download/"><strong>GitHub Desktop</strong></a>(optional): Depending on your familiarity working with Git in the command line, GitHub Desktop may be a helpful tool for pulling repos and committing your code changes.</li>
@@ -2083,19 +2133,29 @@ Older builds used <code>../dist/</code>; check the loaded directory if an old ve
 <li>
 <p>After you made changes, please document them in the Unreleased section of the <a href="CHANGELOG.html">change log</a></p>
 </li>
+<li>
+<p>If you're adding a course validation, put it in its own file in the matching folder under <code>src/publish/fixesAndUpdates/validations/</code>, tests in that folder's <code>__tests__/</code>, and register it in the folder's <code>index</code> file. Don't define validations inside an <code>index</code> file. See "Validation layout" in <a href="AGENTS.html">AGENTS.md</a>.</p>
+</li>
 </ol>
 <h4 id="3-testing-your-changes">3. Testing Your Changes</h4>
 <ol>
 <li>
-<p>Once the local build is working and you're in a non-main branch, you can make changes to the code and test them in the browser. <code>npm run build</code> will output a dist folder that you can load into the browser. <code>npm run watch</code> does the same, but rebuilds every time you make a change in the code. <code>npm run build:dev</code> and <code>npm run watch:dev</code> do the same thing but output to lxd-extension-build and have -local on the version number and (Local) in the title, which makes it a bit easier to know which is which if you load it alongside the production extension.</p>
+<p>Once the local build is working and you're in a non-main branch, you can make changes to the code and test them in the browser. <code>npm run build</code> will output a dist folder that you can load into the browser. <code>npm run watch</code> does the same, but rebuilds every time you make a change in the code. <code>npm run build:dev</code> and <code>npm run watch:dev</code> do the same thing but output to dist-dev and have -local on the version number and (Local) in the title, which makes it a bit easier to know which is which if you load it alongside the production extension.</p>
 </li>
 <li>
 <p>Jest is the testing suite used for unit testing. Any time you change code, you should run the tests to make sure they still pass. Tests can be run with the command <code>npm test</code>.</p>
 </li>
+<li>
+<p>Before you push, also run the other checks that CI runs on every push:</p>
+</li>
+<li><code>npm run lint</code> runs ESLint.</li>
+<li><code>npm run typecheck</code> runs the TypeScript compiler without building.</li>
+<li><code>npm run knip</code> finds unused files, exports and dependencies. If it reports something that is intentional, see the Knip notes in <a href="AGENTS.html">AGENTS.md</a> and the <a href="docs/KNOWLEDGE_BASE.html">Knowledge Base</a> before deleting it.</li>
 </ol>
+<p><code>lint</code> and <code>typecheck</code> print a short "passed" message when they succeed.</p>
 <h4 id="4-finalizing-your-changes">4. Finalizing Your Changes</h4>
 <ul>
-<li>Features that have passed testing and are ready to go into the extension can be pushed to the current release branch.</li>
+<li>Features that have passed testing and are ready to go into the extension can be submitted via PR to the release branch.</li>
 <li>Features that still need work may be best placed in their own feature branch.</li>
 </ul>
 <h2 id="publishing-the-extension">Publishing the Extension</h2>
@@ -2120,6 +2180,22 @@ Older builds used <code>../dist/</code>; check the loaded directory if an old ve
 +0.0.1 for sprint-based releases
 +0.1 for feature releases
 +1.0 for massive changes</p>
+</li>
+</ul>
+<h3 id="3-run-tests-and-checks">3. Run Tests and Checks</h3>
+<ul>
+<li>
+<p><strong>Test the Code:</strong><br />
+   Run the test suite to validate that all tests pass successfully:
+  <code>npm test</code></p>
+</li>
+<li>
+<p><strong>Run the Other Checks:</strong><br />
+   Run <code>npm run lint</code>, <code>npm run typecheck</code> and <code>npm run knip</code>. CI runs all of these on every push, so a failure here will fail the pull request.</p>
+</li>
+<li>
+<p><strong>Fix Any Failures:</strong><br />
+   If any tests or checks fail, resolve the issues before proceeding.</p>
 </li>
 </ul>
 <h3 id="4-build-locally-and-test-manually">4. Build Locally and Test Manually</h3>
@@ -2152,6 +2228,8 @@ Older builds used <code>../dist/</code>; check the loaded directory if an old ve
 <li>Consolidate updates from various branches into the release branch.</li>
 <li><strong>Increment the Version:</strong></li>
 <li>Run <code>npm version &lt;new version&gt;</code> (updates <code>package.json</code> and <code>package-lock.json</code>; no commit or tag is made).</li>
+<li><strong>Run Tests and Checks:</strong></li>
+<li>Run <code>npm test</code>, <code>npm run lint</code>, <code>npm run typecheck</code> and <code>npm run knip</code>. Ensure everything passes (fix any failures).</li>
 <li><strong>Build Locally</strong></li>
 <li>Run <code>npm run build</code> to build the extension locally for testing.</li>
 <li><strong>Manual Testing:</strong></li>
